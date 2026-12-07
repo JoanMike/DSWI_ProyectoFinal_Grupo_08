@@ -14,6 +14,13 @@ body {
     background-color: #f5f7fb;
     color: var(--yipis-texto);
     font-family: "Segoe UI", Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1 0 auto;
 }
 
 a {
@@ -88,6 +95,7 @@ a {
 
 footer {
     background-color: #fff;
+    flex-shrink: 0;
 }
 
 @media (max-width: 576px) {
