@@ -86,6 +86,16 @@
 | USR15 | Protección en la vista | Editar el usuario propio | Perfil y estado deshabilitados | Selector y casilla deshabilitados, aviso visible y sin botón Eliminar | Navegador | José Miguel |
 | USR16 | Alta, edición y baja en la vista | Formulario de usuarios | La tabla se actualiza sin recargar | 6 filas tras crear, nombre editado y estado inactivo tras eliminar | Navegador | José Miguel |
 
+## Seguridad y errores
+
+| ID | Caso | Datos | Resultado esperado | Resultado obtenido | Evidencia | Responsable |
+|---|---|---|---|---|---|---|
+| S01 | Sin token | GET `/api/categorias` y `/api/usuarios` | 401 con JSON | 401, "Debes iniciar sesión." | API | José Miguel |
+| S02 | Perfil sin permiso | Vendedor en categorías o clientes; cliente en usuarios | 403 con JSON | 403, "No tienes permiso para esta operación." | API y navegador | José Miguel |
+| S03 | Conflictos | Duplicados, categoría con productos y acciones sobre el propio usuario | 409 | 409 con mensaje específico | API | José Miguel |
+| S04 | CORS | Preflight desde `http://localhost:5081` | 204 con origen permitido | 204 con `Access-Control-Allow-Origin` | API | José Miguel |
+| S05 | Validación | Documento inválido, perfil inexistente o datos incompletos | 400 con mensaje | 400 con mensaje de validación | API | José Miguel |
+
 ## Venta transaccional
 
 | ID | Caso | Datos | Resultado esperado | Resultado obtenido | Evidencia | Responsable |
