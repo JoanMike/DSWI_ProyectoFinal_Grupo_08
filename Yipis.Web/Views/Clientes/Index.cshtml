@@ -1,0 +1,92 @@
+@{
+    ViewData["Title"] = "Clientes";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/clientes.css" asp-append-version="true" />
+}
+
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
+    <div>
+        <h1 class="h3 mb-0">Clientes</h1>
+        <p class="text-muted small mb-0">Mantenimiento de clientes del punto helado.</p>
+    </div>
+    <button type="button" class="btn btn-yipis" id="btnNuevoCliente">Nuevo cliente</button>
+</div>
+
+<div class="card border-0 shadow-sm mb-3">
+    <div class="card-body">
+        <form id="formFiltros" class="row g-2 align-items-end" novalidate>
+            <div class="col-md-8">
+                <label for="filtroTexto" class="form-label small mb-1">Buscar por documento, nombre o correo</label>
+                <input type="search" class="form-control" id="filtroTexto" maxlength="120" placeholder="Ej. 45678912" autocomplete="off" />
+            </div>
+            <div class="col-md-4 d-grid">
+                <button type="button" class="btn btn-outline-secondary" id="btnLimpiarFiltros">Limpiar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th scope="col">Documento</th>
+                    <th scope="col">Nombres</th>
+                    <th scope="col">Teléfono</th>
+                    <th scope="col">Correo</th>
+                    <th scope="col" class="text-end">Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="tbodyClientes"></tbody>
+        </table>
+    </div>
+    <div class="card-footer bg-white d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
+        <span class="small text-muted" id="resumenClientes"></span>
+        <nav aria-label="Paginación de clientes">
+            <ul class="pagination pagination-sm mb-0" id="paginacionClientes"></ul>
+        </nav>
+    </div>
+</div>
+
+<div class="modal fade" id="modalCliente" tabindex="-1" aria-labelledby="modalClienteTitulo" aria-hidden="true">
+    <div class="modal-dialog">
+        <form class="modal-content" id="formCliente" novalidate>
+            <div class="modal-header">
+                <h2 class="modal-title h5" id="modalClienteTitulo">Nuevo cliente</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-danger d-none" id="errorCliente" role="alert"></div>
+                <input type="hidden" id="clienteId" />
+                <div class="mb-3">
+                    <label for="clienteDocumento" class="form-label">Documento</label>
+                    <input type="text" class="form-control" id="clienteDocumento" maxlength="11" inputmode="numeric" required />
+                    <div class="form-text">DNI de 8 dígitos o RUC de 11 dígitos.</div>
+                </div>
+                <div class="mb-3">
+                    <label for="clienteNombres" class="form-label">Nombres</label>
+                    <input type="text" class="form-control" id="clienteNombres" maxlength="120" required />
+                </div>
+                <div class="mb-3">
+                    <label for="clienteTelefono" class="form-label">Teléfono</label>
+                    <input type="text" class="form-control" id="clienteTelefono" maxlength="15" />
+                </div>
+                <div class="mb-3">
+                    <label for="clienteCorreo" class="form-label">Correo</label>
+                    <input type="email" class="form-control" id="clienteCorreo" maxlength="120" />
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="submit" class="btn btn-yipis" id="btnGuardarCliente">Guardar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/clientes.js" asp-append-version="true"></script>
+}

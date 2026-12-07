@@ -31,6 +31,37 @@
 | P09 | Combo de categorías | GET `/api/categorias/combo` con token | 200 con las categorías activas | 200 con 4 categorías | API y navegador | José Miguel |
 | P10 | Categoría inexistente | POST `/api/productos` con `idCategoria` 999 | 409 con mensaje | 409, "La categoría no existe o está inactiva." | API | Jeanpierre |
 
+## Clientes
+
+| ID | Caso | Datos | Resultado esperado | Resultado obtenido | Evidencia | Responsable |
+|---|---|---|---|---|---|---|
+| C01 | Listar clientes | GET `/api/clientes?pagina=1&tamano=3` | 200 con 3 ítems y total 5 | 200, 3 ítems, `totalFilas` 5 y 2 páginas | API | Gabriela |
+| C02 | Combo de clientes | GET `/api/clientes/combo` | 200 con los clientes | 200 con 5 clientes | API | Gabriela |
+| C03 | Obtener cliente | GET `/api/clientes/1` | 200 con el cliente | 200, María López / 45678912 | API | Gabriela |
+| C04 | Crear cliente | POST `/api/clientes` con datos válidos | 201 con el cliente | 201, cliente con id | API y navegador | Gabriela |
+| C05 | Documento duplicado | POST con un documento existente | 409 con mensaje | 409, "El documento ya está registrado." | API | Gabriela |
+| C06 | Editar cliente | PUT `/api/clientes/{id}` | 200 con datos actualizados | 200, nombres y correo actualizados | API y navegador | Gabriela |
+| C07 | Documento duplicado al editar | PUT con el documento de otro cliente | 409 con mensaje | 409, "El documento ya está registrado." | API | Gabriela |
+| C08 | Eliminar cliente sin ventas | DELETE `/api/clientes/{id}` | 204 y luego 404 | 204 y la consulta posterior responde 404 | API | Gabriela |
+| C09 | Eliminar cliente con ventas | DELETE de un cliente con venta | 409 con mensaje | 409, "No se puede eliminar un cliente con ventas registradas." | API | Gabriela |
+| C10 | Cliente en mantenimiento | GET `/api/clientes` con token de Cliente | 403 | 403, "No tienes permiso para esta operación." | API | Gabriela |
+| C11 | Documento inválido | POST con documento de 3 dígitos | 400 con mensaje | 400, "El documento debe tener entre 8 y 11 dígitos." | API | Gabriela |
+| C12 | Sin token | GET `/api/clientes` | 401 con mensaje | 401, "Debes iniciar sesión." | API | Gabriela |
+| C13 | Alta, edición y baja en la vista | Formulario de clientes | La tabla se actualiza sin recargar | 6 filas tras crear, nombre editado y 5 filas tras eliminar | Navegador | Gabriela |
+
+## Venta transaccional
+
+| ID | Caso | Datos | Resultado esperado | Resultado obtenido | Evidencia | Responsable |
+|---|---|---|---|---|---|---|
+| V01 | Venta con dos ítems | Producto 1 x 2 y producto 5 x 1 | Venta registrada, detalle y movimientos | Venta 1, total S/ 20.50, 2 detalles, 2 movimientos y stock descontado; se revirtió con una transacción externa | SQL | Gabriela |
+| V02 | Stock insuficiente | Producto 1 x 9999 | Error 50001 y sin cambios | 50001, stock disponible 40, stock sin cambios | SQL | Gabriela |
+| V03 | Carrito vacío | `[]` | Error 50005 | 50005, "El carrito no contiene productos." | SQL | Gabriela |
+| V04 | JSON inválido | `no-es-json` | Error 50005 | 50005, "El detalle de la venta no es válido." | SQL | Gabriela |
+| V05 | Cliente inexistente | `@IdCliente` 99999 | Error 50005 | 50005, "El cliente no existe." | SQL | Gabriela |
+| V06 | Producto inexistente | `idProducto` 99999 | Error 50005 | 50005, "Uno o más productos no existen." | SQL | Gabriela |
+| V07 | Producto inactivo | Producto con `Estado` 0 | Error 50001 | 50001, producto no disponible | SQL | Gabriela |
+| V08 | Rollback completo | Después de las pruebas | Sin ventas ni movimientos nuevos | 5 clientes, 0 ventas, 0 detalles, 0 movimientos y stock 40 | SQL | Gabriela |
+
 ## Próximos módulos
 
-Las pruebas de clientes, carrito, venta, inventario y reportes se agregan cuando cada integrante implemente su módulo.
+Las pruebas de carrito, API de venta, comprobante, mis compras y reportes se agregan cuando se implementen. El procedimiento `usp_RegistrarVenta` ya está listo y probado.
