@@ -34,6 +34,10 @@ Authorization: Bearer {{token}}
 ### Perfil sin token
 GET {{host}}/api/auth/perfil
 
+### Categorias: combo
+GET {{host}}/api/categorias/combo
+Authorization: Bearer {{token}}
+
 
 ### Productos: listar
 GET {{host}}/api/productos?pagina=1&tamano=10

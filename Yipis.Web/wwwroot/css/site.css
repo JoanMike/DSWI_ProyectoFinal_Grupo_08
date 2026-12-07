@@ -39,6 +39,12 @@ a {
     color: rgba(255, 255, 255, .85);
 }
 
+.navbar-yipis .nav-link.active {
+    color: #fff;
+    font-weight: 600;
+    box-shadow: inset 0 -2px 0 #fff;
+}
+
 .navbar-yipis .nav-link:hover,
 .navbar-yipis .nav-link:focus {
     color: #fff;

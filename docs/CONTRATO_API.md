@@ -51,12 +51,37 @@
 - 403: usuario inactivo.
 - 401 sin token en `/api/auth/perfil`: `{ "mensaje": "Debes iniciar sesión." }`.
 
+## Productos y categorías
+
+| Método | Ruta | Roles | Solicitud | Respuesta |
+|---|---|---|---|---|
+| GET | `/api/categorias/combo` | Vendedor, Administrador | Ninguna | `CategoriaComboDto[]` |
+| GET | `/api/productos` | Vendedor, Administrador | `texto`, `idCategoria`, `pagina`, `tamano` | `PagedResult<ProductoDto>` |
+| GET | `/api/productos/{id}` | Vendedor, Administrador | Ninguna | `ProductoDto` |
+| GET | `/api/productos/{id}/stock` | Autenticado | Ninguna | `ProductoStockDto` |
+| POST | `/api/productos` | Vendedor, Administrador | `ProductoRequest` | 201 `ProductoDto` |
+| PUT | `/api/productos/{id}` | Vendedor, Administrador | `ProductoRequest` | `ProductoDto` |
+| DELETE | `/api/productos/{id}` | Vendedor, Administrador | Ninguna | 204 |
+
+### ProductoRequest
+
+```json
+{
+  "idCategoria": 1,
+  "nombre": "Helado de fresa",
+  "precio": 7.50,
+  "stock": 30,
+  "stockMinimo": 10
+}
+```
+
+En la edición no se modifica el stock; se cambia con el ingreso de inventario.
+
 ## Pendiente por módulo
 
 | Método | Ruta | Roles | Módulo | Dueño |
 |---|---|---|---|---|
 | GET | `/api/categorias` | Administrador | Categorías | José Miguel |
-| GET | `/api/categorias/combo` | Vendedor, Administrador | Categorías | José Miguel |
 | POST | `/api/categorias` | Administrador | Categorías | José Miguel |
 | PUT | `/api/categorias/{id}` | Administrador | Categorías | José Miguel |
 | DELETE | `/api/categorias/{id}` | Administrador | Categorías | José Miguel |
@@ -66,12 +91,6 @@
 | POST | `/api/usuarios` | Administrador | Usuarios | José Miguel |
 | PUT | `/api/usuarios/{id}` | Administrador | Usuarios | José Miguel |
 | DELETE | `/api/usuarios/{id}` | Administrador | Usuarios | José Miguel |
-| GET | `/api/productos` | Vendedor, Administrador | Productos | Jeanpierre |
-| GET | `/api/productos/{id}` | Vendedor, Administrador | Productos | Jeanpierre |
-| GET | `/api/productos/{id}/stock` | Autenticado | Productos y carrito | Jeanpierre |
-| POST | `/api/productos` | Vendedor, Administrador | Productos | Jeanpierre |
-| PUT | `/api/productos/{id}` | Vendedor, Administrador | Productos | Jeanpierre |
-| DELETE | `/api/productos/{id}` | Vendedor, Administrador | Productos | Jeanpierre |
 | GET | `/api/catalogo` | Autenticado | Catálogo | Jeanpierre |
 | GET | `/api/clientes` | Vendedor, Administrador | Clientes | Gabriela |
 | GET | `/api/clientes/combo` | Vendedor, Administrador | Clientes | Gabriela |

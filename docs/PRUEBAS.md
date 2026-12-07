@@ -20,15 +20,17 @@
 
 | ID | Caso | Datos | Resultado esperado | Resultado obtenido | Evidencia | Responsable |
 |---|---|---|---|---|---|---|
-| P01 | Listar productos | GET `/api/productos?pagina=1&tamano=10` | 200, hasta 10 ítems y `totalFilas` | Pendiente | API | Jeanpierre |
-| P02 | Producto con precio negativo | POST `/api/productos` con `precio` -1 | 400 con mensaje | Pendiente | API | Jeanpierre |
-| P03 | Baja de producto | DELETE `/api/productos/{id}` | 204 y `Estado` 0 | Pendiente | API | Jeanpierre |
-| P04 | Alta de producto | POST `/api/productos` con datos válidos | 201 con el producto creado | Pendiente | API y navegador | Jeanpierre |
-| P05 | Edición de producto | PUT `/api/productos/{id}` | 200 con datos actualizados, sin cambiar el stock | Pendiente | API y navegador | Jeanpierre |
-| P06 | Producto inexistente | GET `/api/productos/9999` | 404 con mensaje | Pendiente | API | Jeanpierre |
-| P07 | Cliente en productos | GET `/api/productos` con token de Cliente | 403 | Pendiente | API | Jeanpierre |
-| P08 | Filtro y paginación | Texto, categoría y página 2 en la tabla | La tabla se actualiza sin recargar | Pendiente | Navegador | Jeanpierre |
+| P01 | Listar productos | GET `/api/productos?pagina=1&tamano=10` | 200, hasta 10 ítems y `totalFilas` | 200, 10 ítems, `totalFilas` 12 y 2 páginas | API | Jeanpierre |
+| P02 | Producto con precio negativo | POST `/api/productos` con `precio` -1 | 400 con mensaje | 400, "El precio debe ser mayor o igual a 0." | API | Jeanpierre |
+| P03 | Baja de producto | DELETE `/api/productos/{id}` | 204 y `Estado` 0 | 204 y la consulta posterior responde 404 | API | Jeanpierre |
+| P04 | Alta de producto | POST `/api/productos` con datos válidos | 201 con el producto creado | 201, producto con `estado` true | API | Jeanpierre |
+| P05 | Edición de producto | PUT `/api/productos/{id}` | 200 con datos actualizados, sin cambiar el stock | 200, nombre y categoría actualizados, stock 20 sin cambio | API | Jeanpierre |
+| P06 | Producto inexistente | GET `/api/productos/9999` | 404 con mensaje | 404, "El producto no existe." | API | Jeanpierre |
+| P07 | Cliente en productos | GET `/api/productos` con token de Cliente | 403 | 403, "No tienes permiso para esta operación." | API | Jeanpierre |
+| P08 | Filtro y paginación | Texto, categoría y página 2 en la tabla | La tabla se actualiza sin recargar | 10 filas, filtro "fresa" con 2 filas, combo con 5 opciones y página 2 con 2 filas | Navegador | Jeanpierre |
+| P09 | Combo de categorías | GET `/api/categorias/combo` con token | 200 con las categorías activas | 200 con 4 categorías | API y navegador | José Miguel |
+| P10 | Categoría inexistente | POST `/api/productos` con `idCategoria` 999 | 409 con mensaje | 409, "La categoría no existe o está inactiva." | API | Jeanpierre |
 
 ## Próximos módulos
 
-Las pruebas de productos, clientes, carrito, venta, inventario y reportes se agregan cuando cada integrante implemente su módulo.
+Las pruebas de clientes, carrito, venta, inventario y reportes se agregan cuando cada integrante implemente su módulo.

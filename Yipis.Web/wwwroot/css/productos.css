@@ -4,7 +4,7 @@
     color: #6c757d;
 }
 
-.producto-stock-bajo {
+.producto-stock-bajo > td {
     background-color: #fff3cd;
 }
 
