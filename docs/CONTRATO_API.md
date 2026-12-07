@@ -1,0 +1,87 @@
+# Contrato de la API Yipis
+
+## Convenciones
+
+- URL base local: `http://localhost:5080`
+- Formato: JSON en solicitud y respuesta.
+- Nombres JSON en camelCase: `idUsuario`, `idCliente`, `totalFilas`.
+- Autenticación: `Authorization: Bearer <token>`.
+- Fechas: ISO 8601 para fecha y hora; `YYYY-MM-DD` en filtros de reporte.
+- Moneda: decimal en JSON; `S/ 12.50` en la interfaz.
+- Paginación: `pagina` empieza en 1, `tamano` por defecto 10 y máximo 50.
+- Respuesta paginada: `{ items, pagina, tamano, totalFilas, totalPaginas }`.
+- Error: `{ "mensaje": "texto para el usuario" }`.
+- Códigos: 200, 201, 204, 400, 401, 403, 404, 409 y 500.
+
+## Implementado
+
+| Método | Ruta | Roles | Solicitud | Respuesta |
+|---|---|---|---|---|
+| POST | `/api/auth/login` | Anónimo | `LoginRequest` | `LoginResponse` |
+| GET | `/api/auth/perfil` | Autenticado | Ninguna | `UsuarioSesionDto` |
+
+### LoginRequest
+
+```json
+{
+  "correo": "admin@yipis.pe",
+  "clave": "Admin123!"
+}
+```
+
+### LoginResponse
+
+```json
+{
+  "token": "eyJhbGciOiJIUzI1NiIs...",
+  "expira": "2026-12-07T22:00:00Z",
+  "usuario": {
+    "idUsuario": 1,
+    "nombre": "José Miguel Maldonado García",
+    "correo": "admin@yipis.pe",
+    "perfil": "Administrador",
+    "idCliente": null
+  }
+}
+```
+
+### Errores de login
+
+- 401: correo inexistente o clave incorrecta.
+- 403: usuario inactivo.
+- 401 sin token en `/api/auth/perfil`: `{ "mensaje": "Debes iniciar sesión." }`.
+
+## Pendiente por módulo
+
+| Método | Ruta | Roles | Módulo | Dueño |
+|---|---|---|---|---|
+| GET | `/api/categorias` | Administrador | Categorías | José Miguel |
+| GET | `/api/categorias/combo` | Vendedor, Administrador | Categorías | José Miguel |
+| POST | `/api/categorias` | Administrador | Categorías | José Miguel |
+| PUT | `/api/categorias/{id}` | Administrador | Categorías | José Miguel |
+| DELETE | `/api/categorias/{id}` | Administrador | Categorías | José Miguel |
+| GET | `/api/usuarios` | Administrador | Usuarios | José Miguel |
+| GET | `/api/usuarios/perfiles` | Administrador | Usuarios | José Miguel |
+| GET | `/api/usuarios/combo` | Vendedor, Administrador | Usuarios | José Miguel |
+| POST | `/api/usuarios` | Administrador | Usuarios | José Miguel |
+| PUT | `/api/usuarios/{id}` | Administrador | Usuarios | José Miguel |
+| DELETE | `/api/usuarios/{id}` | Administrador | Usuarios | José Miguel |
+| GET | `/api/productos` | Vendedor, Administrador | Productos | Jeanpierre |
+| GET | `/api/productos/{id}` | Vendedor, Administrador | Productos | Jeanpierre |
+| GET | `/api/productos/{id}/stock` | Autenticado | Productos y carrito | Jeanpierre |
+| POST | `/api/productos` | Vendedor, Administrador | Productos | Jeanpierre |
+| PUT | `/api/productos/{id}` | Vendedor, Administrador | Productos | Jeanpierre |
+| DELETE | `/api/productos/{id}` | Vendedor, Administrador | Productos | Jeanpierre |
+| GET | `/api/catalogo` | Autenticado | Catálogo | Jeanpierre |
+| GET | `/api/clientes` | Vendedor, Administrador | Clientes | Gabriela |
+| GET | `/api/clientes/combo` | Vendedor, Administrador | Clientes | Gabriela |
+| POST | `/api/clientes` | Vendedor, Administrador | Clientes | Gabriela |
+| PUT | `/api/clientes/{id}` | Vendedor, Administrador | Clientes | Gabriela |
+| DELETE | `/api/clientes/{id}` | Vendedor, Administrador | Clientes | Gabriela |
+| POST | `/api/ventas` | Cliente, Vendedor, Administrador | Ventas | Gabriela |
+| GET | `/api/ventas/{id}` | Cliente propietario, Vendedor, Administrador | Ventas | Gabriela |
+| GET | `/api/ventas/mias` | Cliente | Ventas | Gabriela |
+| POST | `/api/inventario/ingreso` | Vendedor, Administrador | Inventario | Jeanpierre |
+| GET | `/api/inventario/alertas` | Vendedor, Administrador | Inventario | Jeanpierre |
+| GET | `/api/reportes/ventas` | Vendedor, Administrador | Reportes | Gabriela |
+| GET | `/api/reportes/inventario` | Administrador | Reportes | Jeanpierre |

@@ -1,0 +1,63 @@
+@{
+    Layout = null;
+    ViewData["Title"] = "Iniciar sesión";
+}
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] | Yipis</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="login-fondo" data-api-base="@Configuration["ApiBaseUrl"]">
+    <main class="container">
+        <div class="row justify-content-center align-items-center min-vh-100 py-4">
+            <div class="col-11 col-sm-8 col-md-6 col-lg-4">
+                <div class="card login-card shadow-lg">
+                    <div class="card-body p-4 p-md-5">
+                        <div class="text-center mb-4">
+                            <div class="login-logo">YIPIS</div>
+                            <p class="text-muted mb-0">Punto Helado</p>
+                            <h1 class="h4 mt-3 mb-0">Iniciar sesión</h1>
+                        </div>
+
+                        <div id="mensajeError" class="alert alert-danger d-none" role="alert"></div>
+
+                        <form id="formLogin" novalidate>
+                            <div class="mb-3">
+                                <label for="correo" class="form-label">Correo</label>
+                                <input type="email" class="form-control" id="correo" name="correo"
+                                       autocomplete="username" required />
+                            </div>
+                            <div class="mb-4">
+                                <label for="clave" class="form-label">Clave</label>
+                                <input type="password" class="form-control" id="clave" name="clave"
+                                       autocomplete="current-password" required />
+                            </div>
+                            <button type="submit" class="btn btn-yipis w-100" id="btnIngresar">
+                                <span class="spinner-border spinner-border-sm d-none" id="cargando" aria-hidden="true"></span>
+                                Ingresar
+                            </button>
+                        </form>
+
+                        <p class="text-center text-muted small mt-4 mb-0">
+                            Acceso para clientes, vendedores y administradores.
+                        </p>
+                    </div>
+                </div>
+                <p class="text-center text-white-50 small mt-3 mb-0">YIPIS Punto Helado | Grupo 08</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/auth.js"></script>
+    <script src="~/js/api.js"></script>
+    <script src="~/js/ui.js"></script>
+    <script src="~/js/login.js"></script>
+</body>
+</html>

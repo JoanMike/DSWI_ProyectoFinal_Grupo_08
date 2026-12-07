@@ -1,0 +1,35 @@
+@host = http://localhost:5080
+
+### Login de administrador
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "correo": "admin@yipis.pe",
+  "clave": "Admin123!"
+}
+
+### Login con clave incorrecta
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "correo": "admin@yipis.pe",
+  "clave": "mala"
+}
+
+### Login de usuario inactivo
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "correo": "inactivo@yipis.pe",
+  "clave": "Inactivo123!"
+}
+
+### Perfil con token
+GET {{host}}/api/auth/perfil
+Authorization: Bearer {{token}}
+
+### Perfil sin token
+GET {{host}}/api/auth/perfil

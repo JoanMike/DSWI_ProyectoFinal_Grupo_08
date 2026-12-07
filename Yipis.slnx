@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Yipis.Api/Yipis.Api.csproj" />
+  <Project Path="Yipis.Web/Yipis.Web.csproj" />
+</Solution>

@@ -1,0 +1,87 @@
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4 p-md-5">
+                <span class="badge text-bg-primary mb-3" data-perfil-texto></span>
+                <h1 class="h2 mb-2">Hola, <span data-nombre></span></h1>
+                <p class="text-muted mb-0">
+                    Tu sesión está activa. En las siguientes entregas se habilitarán los módulos de ventas,
+                    inventario y reportes para tu perfil.
+                </p>
+            </div>
+        </div>
+
+        <div class="row g-3 mt-1">
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body">
+                        <h2 class="h6">Mantenimientos</h2>
+                        <p class="small text-muted mb-0">Productos, categorías, clientes y usuarios.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body">
+                        <h2 class="h6">Ventas</h2>
+                        <p class="small text-muted mb-0">Catálogo, carrito y registro de venta.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body">
+                        <h2 class="h6">Reportes</h2>
+                        <p class="small text-muted mb-0">Ventas e inventario con filtros y paginación.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <h2 class="h6 text-uppercase text-muted mb-3">Estado del proyecto</h2>
+                <ul class="list-unstyled small mb-0">
+                    <li class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                        <span>Login y perfiles</span>
+                        <span class="badge text-bg-success">Listo</span>
+                    </li>
+                    <li class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                        <span>Mantenimientos</span>
+                        <span class="badge text-bg-secondary">Pendiente</span>
+                    </li>
+                    <li class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                        <span>Catálogo y carrito</span>
+                        <span class="badge text-bg-secondary">Pendiente</span>
+                    </li>
+                    <li class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                        <span>Venta y stock</span>
+                        <span class="badge text-bg-secondary">Pendiente</span>
+                    </li>
+                    <li class="d-flex justify-content-between align-items-center py-2">
+                        <span>Reportes</span>
+                        <span class="badge text-bg-secondary">Pendiente</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm mt-3">
+            <div class="card-body p-4">
+                <h2 class="h6 text-uppercase text-muted mb-3">Tu sesión</h2>
+                <p class="small mb-1"><span class="text-muted">Perfil:</span> <span data-perfil-texto></span></p>
+                <p class="small mb-0"><span class="text-muted">Usuario:</span> <span data-nombre></span></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/home.js"></script>
+}

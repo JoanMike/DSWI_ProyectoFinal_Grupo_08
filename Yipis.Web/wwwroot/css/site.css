@@ -1,0 +1,97 @@
+:root {
+    --yipis-azul: #1f3864;
+    --yipis-azul-claro: #2e74b5;
+    --yipis-rosa: #e85d75;
+    --yipis-crema: #fff7ef;
+    --yipis-texto: #1a1a1a;
+}
+
+html {
+    font-size: 15px;
+}
+
+body {
+    background-color: #f5f7fb;
+    color: var(--yipis-texto);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+a {
+    color: var(--yipis-azul-claro);
+}
+
+.navbar-yipis {
+    background-color: var(--yipis-azul);
+}
+
+.navbar-yipis .navbar-brand {
+    letter-spacing: .04em;
+}
+
+.navbar-yipis .nav-link {
+    color: rgba(255, 255, 255, .85);
+}
+
+.navbar-yipis .nav-link:hover,
+.navbar-yipis .nav-link:focus {
+    color: #fff;
+}
+
+.btn-yipis {
+    background-color: var(--yipis-rosa);
+    border-color: var(--yipis-rosa);
+    color: #fff;
+    font-weight: 600;
+}
+
+.btn-yipis:hover,
+.btn-yipis:focus {
+    background-color: #d94c64;
+    border-color: #d94c64;
+    color: #fff;
+}
+
+.login-fondo {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1f3864 0%, #2e74b5 55%, #e85d75 100%);
+}
+
+.login-card {
+    border: 0;
+    border-radius: 1rem;
+}
+
+.login-logo {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+    color: var(--yipis-azul);
+}
+
+.card {
+    border-radius: .75rem;
+}
+
+.display-6 {
+    font-weight: 700;
+}
+
+.table thead th {
+    background-color: #eef2f9;
+    color: var(--yipis-azul);
+    font-weight: 600;
+}
+
+.badge {
+    font-weight: 600;
+}
+
+footer {
+    background-color: #fff;
+}
+
+@media (max-width: 576px) {
+    .login-card .card-body {
+        padding: 2rem !important;
+    }
+}
