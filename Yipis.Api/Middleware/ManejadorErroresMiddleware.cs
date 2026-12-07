@@ -37,6 +37,10 @@ public class ManejadorErroresMiddleware
         {
             await EscribirAsync(context, StatusCodes.Status404NotFound, ex.Message);
         }
+        catch (SqlException ex) when (ex.Number == 50005)
+        {
+            await EscribirAsync(context, StatusCodes.Status400BadRequest, ex.Message);
+        }
         catch (SqlException ex)
         {
             _logger.LogError(ex, "Error de SQL Server.");

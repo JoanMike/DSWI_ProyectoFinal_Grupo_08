@@ -77,6 +77,30 @@
 
 En la edición no se modifica el stock; se cambia con el ingreso de inventario.
 
+## Clientes
+
+| Método | Ruta | Roles | Solicitud | Respuesta |
+|---|---|---|---|---|
+| GET | `/api/clientes` | Vendedor, Administrador | `texto`, `pagina`, `tamano` | `PagedResult<ClienteDto>` |
+| GET | `/api/clientes/{id}` | Vendedor, Administrador | Ninguna | `ClienteDto` |
+| GET | `/api/clientes/combo` | Vendedor, Administrador | Ninguna | `ClienteComboDto[]` |
+| POST | `/api/clientes` | Vendedor, Administrador | `ClienteRequest` | 201 `ClienteDto` |
+| PUT | `/api/clientes/{id}` | Vendedor, Administrador | `ClienteRequest` | `ClienteDto` |
+| DELETE | `/api/clientes/{id}` | Vendedor, Administrador | Ninguna | 204 o 409 |
+
+### ClienteRequest
+
+```json
+{
+  "documento": "45678912",
+  "nombres": "María López",
+  "telefono": "987654321",
+  "correo": "maria.lopez@correo.pe"
+}
+```
+
+El documento debe tener entre 8 y 11 dígitos. El teléfono y el correo son opcionales.
+
 ## Pendiente por módulo
 
 | Método | Ruta | Roles | Módulo | Dueño |
@@ -92,11 +116,6 @@ En la edición no se modifica el stock; se cambia con el ingreso de inventario.
 | PUT | `/api/usuarios/{id}` | Administrador | Usuarios | José Miguel |
 | DELETE | `/api/usuarios/{id}` | Administrador | Usuarios | José Miguel |
 | GET | `/api/catalogo` | Autenticado | Catálogo | Jeanpierre |
-| GET | `/api/clientes` | Vendedor, Administrador | Clientes | Gabriela |
-| GET | `/api/clientes/combo` | Vendedor, Administrador | Clientes | Gabriela |
-| POST | `/api/clientes` | Vendedor, Administrador | Clientes | Gabriela |
-| PUT | `/api/clientes/{id}` | Vendedor, Administrador | Clientes | Gabriela |
-| DELETE | `/api/clientes/{id}` | Vendedor, Administrador | Clientes | Gabriela |
 | POST | `/api/ventas` | Cliente, Vendedor, Administrador | Ventas | Gabriela |
 | GET | `/api/ventas/{id}` | Cliente propietario, Vendedor, Administrador | Ventas | Gabriela |
 | GET | `/api/ventas/mias` | Cliente | Ventas | Gabriela |

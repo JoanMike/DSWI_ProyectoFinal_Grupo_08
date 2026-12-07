@@ -100,3 +100,58 @@ Authorization: Bearer {{token}}
 
 ### Productos: sin token
 GET {{host}}/api/productos
+
+### Clientes: listar
+GET {{host}}/api/clientes?pagina=1&tamano=10
+Authorization: Bearer {{token}}
+
+### Clientes: combo
+GET {{host}}/api/clientes/combo
+Authorization: Bearer {{token}}
+
+### Clientes: obtener
+GET {{host}}/api/clientes/1
+Authorization: Bearer {{token}}
+
+### Clientes: crear
+POST {{host}}/api/clientes
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "documento": "77777777",
+  "nombres": "Cliente de prueba",
+  "telefono": "988777666",
+  "correo": "cliente.prueba@yipis.pe"
+}
+
+### Clientes: documento duplicado
+POST {{host}}/api/clientes
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "documento": "45678912",
+  "nombres": "Documento repetido",
+  "telefono": null,
+  "correo": null
+}
+
+### Clientes: actualizar
+PUT {{host}}/api/clientes/6
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "documento": "77777777",
+  "nombres": "Cliente de prueba editado",
+  "telefono": "977666555",
+  "correo": "cliente.editado@yipis.pe"
+}
+
+### Clientes: eliminar
+DELETE {{host}}/api/clientes/6
+Authorization: Bearer {{token}}
+
+### Clientes: sin token
+GET {{host}}/api/clientes

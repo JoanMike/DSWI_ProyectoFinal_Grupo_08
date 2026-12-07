@@ -1,0 +1,9 @@
+.clientes-vacio {
+    padding: 2rem 1rem;
+    text-align: center;
+    color: #6c757d;
+}
+
+.clientes-acciones .btn {
+    min-width: 5.5rem;
+}
