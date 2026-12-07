@@ -1,0 +1,13 @@
+.productos-vacio {
+    padding: 2rem 1rem;
+    text-align: center;
+    color: #6c757d;
+}
+
+.producto-stock-bajo {
+    background-color: #fff3cd;
+}
+
+.producto-acciones .btn {
+    min-width: 5.5rem;
+}
