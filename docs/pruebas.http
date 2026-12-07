@@ -33,3 +33,66 @@ Authorization: Bearer {{token}}
 
 ### Perfil sin token
 GET {{host}}/api/auth/perfil
+
+
+### Productos: listar
+GET {{host}}/api/productos?pagina=1&tamano=10
+Authorization: Bearer {{token}}
+
+### Productos: filtrar por texto y categoría
+GET {{host}}/api/productos?texto=helado&idCategoria=1&pagina=1&tamano=10
+Authorization: Bearer {{token}}
+
+### Productos: obtener
+GET {{host}}/api/productos/1
+Authorization: Bearer {{token}}
+
+### Productos: stock
+GET {{host}}/api/productos/1/stock
+Authorization: Bearer {{token}}
+
+### Productos: crear
+POST {{host}}/api/productos
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "idCategoria": 1,
+  "nombre": "Helado de guanábana",
+  "precio": 8.50,
+  "stock": 20,
+  "stockMinimo": 10
+}
+
+### Productos: crear con precio negativo
+POST {{host}}/api/productos
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "idCategoria": 1,
+  "nombre": "Helado de prueba",
+  "precio": -1,
+  "stock": 0,
+  "stockMinimo": 0
+}
+
+### Productos: actualizar
+PUT {{host}}/api/productos/1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "idCategoria": 1,
+  "nombre": "Helado de fresa",
+  "precio": 7.80,
+  "stock": 40,
+  "stockMinimo": 10
+}
+
+### Productos: baja lógica
+DELETE {{host}}/api/productos/13
+Authorization: Bearer {{token}}
+
+### Productos: sin token
+GET {{host}}/api/productos

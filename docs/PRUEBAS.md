@@ -16,6 +16,19 @@
 | A10 | CORS | Preflight desde `http://localhost:5081` | 204 con cabecera de origen | 204 con `Access-Control-Allow-Origin` | API | José Miguel |
 | A11 | Datos inválidos en login | Correo inválido o campos vacíos | 400 con mensaje de validación | 400, mensaje de validación | API | José Miguel |
 
+## Productos
+
+| ID | Caso | Datos | Resultado esperado | Resultado obtenido | Evidencia | Responsable |
+|---|---|---|---|---|---|---|
+| P01 | Listar productos | GET `/api/productos?pagina=1&tamano=10` | 200, hasta 10 ítems y `totalFilas` | Pendiente | API | Jeanpierre |
+| P02 | Producto con precio negativo | POST `/api/productos` con `precio` -1 | 400 con mensaje | Pendiente | API | Jeanpierre |
+| P03 | Baja de producto | DELETE `/api/productos/{id}` | 204 y `Estado` 0 | Pendiente | API | Jeanpierre |
+| P04 | Alta de producto | POST `/api/productos` con datos válidos | 201 con el producto creado | Pendiente | API y navegador | Jeanpierre |
+| P05 | Edición de producto | PUT `/api/productos/{id}` | 200 con datos actualizados, sin cambiar el stock | Pendiente | API y navegador | Jeanpierre |
+| P06 | Producto inexistente | GET `/api/productos/9999` | 404 con mensaje | Pendiente | API | Jeanpierre |
+| P07 | Cliente en productos | GET `/api/productos` con token de Cliente | 403 | Pendiente | API | Jeanpierre |
+| P08 | Filtro y paginación | Texto, categoría y página 2 en la tabla | La tabla se actualiza sin recargar | Pendiente | Navegador | Jeanpierre |
+
 ## Próximos módulos
 
 Las pruebas de productos, clientes, carrito, venta, inventario y reportes se agregan cuando cada integrante implemente su módulo.
