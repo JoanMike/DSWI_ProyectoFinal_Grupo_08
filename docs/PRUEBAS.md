@@ -49,6 +49,43 @@
 | C12 | Sin token | GET `/api/clientes` | 401 con mensaje | 401, "Debes iniciar sesión." | API | Gabriela |
 | C13 | Alta, edición y baja en la vista | Formulario de clientes | La tabla se actualiza sin recargar | 6 filas tras crear, nombre editado y 5 filas tras eliminar | Navegador | Gabriela |
 
+## Categorías
+
+| ID | Caso | Datos | Resultado esperado | Resultado obtenido | Evidencia | Responsable |
+|---|---|---|---|---|---|---|
+| CAT01 | Listar categorías | GET `/api/categorias?pagina=1&tamano=2` con admin | 200 con 2 ítems y total 4 | 200, 2 ítems, `totalFilas` 4 y 2 páginas | API | José Miguel |
+| CAT02 | Combo de categorías | GET `/api/categorias/combo` con vendedor | 200 con las categorías activas | 200 con 4 categorías | API y navegador | José Miguel |
+| CAT03 | Vendedor en mantenimiento | GET `/api/categorias` con vendedor | 403 | 403, "No tienes permiso para esta operación." | API | José Miguel |
+| CAT04 | Crear categoría | POST con nombre nuevo | 201 con la categoría | 201, categoría con id | API y navegador | José Miguel |
+| CAT05 | Nombre duplicado | POST con un nombre existente | 409 | 409, "La categoría ya está registrada." | API | José Miguel |
+| CAT06 | Editar categoría | PUT con nombre y estado | 200 con datos actualizados | 200, nombre y estado actualizados | API y navegador | José Miguel |
+| CAT07 | Nombre duplicado al editar | PUT con el nombre de otra categoría | 409 | 409, "La categoría ya está registrada." | API | José Miguel |
+| CAT08 | Categoría con productos activos | DELETE de una categoría con productos | 409 | 409, "No se puede eliminar una categoría con productos activos." | API | José Miguel |
+| CAT09 | Baja de categoría sin productos | DELETE de una categoría de prueba | 204 y estado inactivo | 204, `estado` false y combo con 4 categorías | API | José Miguel |
+| CAT10 | Alta, edición y baja en la vista | Formulario de categorías | La tabla se actualiza sin recargar | 5 filas tras crear, nombre editado y estado inactivo tras eliminar | Navegador | José Miguel |
+| CAT11 | Desactivar categoría con productos | PUT con `estado` false | 409 | 409, "No se puede desactivar una categoría con productos activos." | API | José Miguel |
+
+## Usuarios
+
+| ID | Caso | Datos | Resultado esperado | Resultado obtenido | Evidencia | Responsable |
+|---|---|---|---|---|---|---|
+| USR01 | Listar usuarios | GET `/api/usuarios?pagina=1&tamano=10` con admin | 200 con 5 usuarios | 200, 5 usuarios y 1 página | API | José Miguel |
+| USR02 | Listar perfiles | GET `/api/usuarios/perfiles` | 200 con 3 perfiles | 200, Cliente, Vendedor y Administrador | API y navegador | José Miguel |
+| USR03 | Combo de usuarios | GET `/api/usuarios/combo` con vendedor | 200 con los usuarios activos | 200 con 4 usuarios activos | API | José Miguel |
+| USR04 | Combo filtrado | GET `/api/usuarios/combo?perfil=Vendedor` | 200 con los vendedores | 200 con 2 vendedores | API | José Miguel |
+| USR05 | Permisos del combo | GET `/api/usuarios` con vendedor y combo con cliente | 403 | 403 en ambas llamadas | API | José Miguel |
+| USR06 | Crear usuario y login | POST con perfil Vendedor y clave | 201 y login 200 | 201, login 200 con perfil Vendedor | API | José Miguel |
+| USR07 | Correo duplicado | POST con un correo existente | 409 | 409, "El correo ya está registrado." | API | José Miguel |
+| USR08 | Crear sin clave | POST sin `clave` | 400 | 400, "La clave es obligatoria." | API | José Miguel |
+| USR09 | Editar usuario y clave | PUT con nombre, correo y clave nueva | 200 y login con la clave nueva | 200, login 200 con perfil Vendedor | API | José Miguel |
+| USR10 | Correo duplicado al editar | PUT con el correo de otro usuario | 409 | 409, "El correo ya está registrado." | API | José Miguel |
+| USR11 | Cambiar el propio perfil | PUT del admin con otro `idPerfil` | 409 | 409, "No puedes cambiarte el perfil." | API | José Miguel |
+| USR12 | Desactivar el propio usuario | PUT del admin con `estado` false | 409 | 409, "No puedes desactivar tu propio usuario." | API | José Miguel |
+| USR13 | Eliminar el propio usuario | DELETE del admin | 409 | 409, "No puedes eliminar tu propio usuario." | API | José Miguel |
+| USR14 | Baja de usuario | DELETE de un usuario de prueba | 204 y login 403 | 204, login 403 "El usuario está inactivo." y combo con 4 activos | API | José Miguel |
+| USR15 | Protección en la vista | Editar el usuario propio | Perfil y estado deshabilitados | Selector y casilla deshabilitados, aviso visible y sin botón Eliminar | Navegador | José Miguel |
+| USR16 | Alta, edición y baja en la vista | Formulario de usuarios | La tabla se actualiza sin recargar | 6 filas tras crear, nombre editado y estado inactivo tras eliminar | Navegador | José Miguel |
+
 ## Venta transaccional
 
 | ID | Caso | Datos | Resultado esperado | Resultado obtenido | Evidencia | Responsable |
@@ -64,4 +101,4 @@
 
 ## Próximos módulos
 
-Las pruebas de carrito, API de venta, comprobante, mis compras y reportes se agregan cuando se implementen. El procedimiento `usp_RegistrarVenta` ya está listo y probado.
+Las pruebas de catálogo, carrito, API de venta, comprobante, mis compras, inventario y reportes se agregan cuando se implementen.

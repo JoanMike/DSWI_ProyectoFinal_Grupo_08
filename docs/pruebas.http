@@ -155,3 +155,108 @@ Authorization: Bearer {{token}}
 
 ### Clientes: sin token
 GET {{host}}/api/clientes
+
+### Categorías: listar
+GET {{host}}/api/categorias?pagina=1&tamano=10
+Authorization: Bearer {{token}}
+
+### Categorías: combo
+GET {{host}}/api/categorias/combo
+Authorization: Bearer {{token}}
+
+### Categorías: crear
+POST {{host}}/api/categorias
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "nombre": "Categoría de prueba",
+  "estado": true
+}
+
+### Categorías: nombre duplicado
+POST {{host}}/api/categorias
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "nombre": "Helados",
+  "estado": true
+}
+
+### Categorías: actualizar
+PUT {{host}}/api/categorias/5
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "nombre": "Categoría editada",
+  "estado": true
+}
+
+### Categorías: eliminar con productos
+DELETE {{host}}/api/categorias/1
+Authorization: Bearer {{token}}
+
+### Categorías: eliminar sin productos
+DELETE {{host}}/api/categorias/5
+Authorization: Bearer {{token}}
+
+### Usuarios: listar
+GET {{host}}/api/usuarios?pagina=1&tamano=10
+Authorization: Bearer {{token}}
+
+### Usuarios: perfiles
+GET {{host}}/api/usuarios/perfiles
+Authorization: Bearer {{token}}
+
+### Usuarios: combo
+GET {{host}}/api/usuarios/combo?perfil=Vendedor
+Authorization: Bearer {{token}}
+
+### Usuarios: crear
+POST {{host}}/api/usuarios
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "idPerfil": 2,
+  "nombre": "Usuario de prueba",
+  "correo": "usuario.prueba@yipis.pe",
+  "clave": "Prueba123!",
+  "estado": true
+}
+
+### Usuarios: correo duplicado
+POST {{host}}/api/usuarios
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "idPerfil": 2,
+  "nombre": "Correo repetido",
+  "correo": "admin@yipis.pe",
+  "clave": "Prueba123!",
+  "estado": true
+}
+
+### Usuarios: actualizar
+PUT {{host}}/api/usuarios/6
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "idPerfil": 2,
+  "nombre": "Usuario editado",
+  "correo": "usuario.editado@yipis.pe",
+  "clave": "Nueva123!",
+  "estado": true
+}
+
+### Usuarios: eliminar
+DELETE {{host}}/api/usuarios/6
+Authorization: Bearer {{token}}
+
+### Usuarios: no puede eliminarse a sí mismo
+DELETE {{host}}/api/usuarios/1
+Authorization: Bearer {{token}}

@@ -99,6 +99,13 @@ a {
     font-weight: 600;
 }
 
+.usuarios-acciones,
+.categorias-acciones,
+.clientes-acciones,
+.producto-acciones {
+    white-space: nowrap;
+}
+
 footer {
     background-color: #fff;
     flex-shrink: 0;

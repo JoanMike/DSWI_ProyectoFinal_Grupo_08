@@ -41,6 +41,10 @@ public class ManejadorErroresMiddleware
         {
             await EscribirAsync(context, StatusCodes.Status400BadRequest, ex.Message);
         }
+        catch (SqlException ex) when (ex.Number is 2601 or 2627)
+        {
+            await EscribirAsync(context, StatusCodes.Status409Conflict, "El registro ya existe.");
+        }
         catch (SqlException ex)
         {
             _logger.LogError(ex, "Error de SQL Server.");

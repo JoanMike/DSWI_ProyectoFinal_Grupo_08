@@ -101,20 +101,58 @@ En la edición no se modifica el stock; se cambia con el ingreso de inventario.
 
 El documento debe tener entre 8 y 11 dígitos. El teléfono y el correo son opcionales.
 
+## Categorías
+
+| Método | Ruta | Roles | Solicitud | Respuesta |
+|---|---|---|---|---|
+| GET | `/api/categorias` | Administrador | `texto`, `pagina`, `tamano` | `PagedResult<CategoriaDto>` |
+| GET | `/api/categorias/{id}` | Administrador | Ninguna | `CategoriaDto` |
+| GET | `/api/categorias/combo` | Vendedor, Administrador | Ninguna | `CategoriaComboDto[]` |
+| POST | `/api/categorias` | Administrador | `CategoriaRequest` | 201 `CategoriaDto` |
+| PUT | `/api/categorias/{id}` | Administrador | `CategoriaRequest` | `CategoriaDto` |
+| DELETE | `/api/categorias/{id}` | Administrador | Ninguna | 204 o 409 |
+
+### CategoriaRequest
+
+```json
+{
+  "nombre": "Helados",
+  "estado": true
+}
+```
+
+No se puede dar de baja una categoría con productos activos.
+
+## Usuarios
+
+| Método | Ruta | Roles | Solicitud | Respuesta |
+|---|---|---|---|---|
+| GET | `/api/usuarios` | Administrador | `texto`, `pagina`, `tamano` | `PagedResult<UsuarioDto>` |
+| GET | `/api/usuarios/{id}` | Administrador | Ninguna | `UsuarioDto` |
+| GET | `/api/usuarios/perfiles` | Administrador | Ninguna | `PerfilDto[]` |
+| GET | `/api/usuarios/combo` | Vendedor, Administrador | `perfil` opcional | `UsuarioComboDto[]` |
+| POST | `/api/usuarios` | Administrador | `UsuarioRequest` | 201 `UsuarioDto` |
+| PUT | `/api/usuarios/{id}` | Administrador | `UsuarioRequest` | `UsuarioDto` |
+| DELETE | `/api/usuarios/{id}` | Administrador | Ninguna | 204 o 409 |
+
+### UsuarioRequest
+
+```json
+{
+  "idPerfil": 2,
+  "nombre": "Nuevo Vendedor",
+  "correo": "nuevo@yipis.pe",
+  "clave": "Clave123!",
+  "estado": true
+}
+```
+
+La clave es obligatoria al crear. En la edición se puede omitir para conservar la actual. El administrador no puede eliminarse a sí mismo, desactivarse ni cambiarse el perfil.
+
 ## Pendiente por módulo
 
 | Método | Ruta | Roles | Módulo | Dueño |
 |---|---|---|---|---|
-| GET | `/api/categorias` | Administrador | Categorías | José Miguel |
-| POST | `/api/categorias` | Administrador | Categorías | José Miguel |
-| PUT | `/api/categorias/{id}` | Administrador | Categorías | José Miguel |
-| DELETE | `/api/categorias/{id}` | Administrador | Categorías | José Miguel |
-| GET | `/api/usuarios` | Administrador | Usuarios | José Miguel |
-| GET | `/api/usuarios/perfiles` | Administrador | Usuarios | José Miguel |
-| GET | `/api/usuarios/combo` | Vendedor, Administrador | Usuarios | José Miguel |
-| POST | `/api/usuarios` | Administrador | Usuarios | José Miguel |
-| PUT | `/api/usuarios/{id}` | Administrador | Usuarios | José Miguel |
-| DELETE | `/api/usuarios/{id}` | Administrador | Usuarios | José Miguel |
 | GET | `/api/catalogo` | Autenticado | Catálogo | Jeanpierre |
 | POST | `/api/ventas` | Cliente, Vendedor, Administrador | Ventas | Gabriela |
 | GET | `/api/ventas/{id}` | Cliente propietario, Vendedor, Administrador | Ventas | Gabriela |

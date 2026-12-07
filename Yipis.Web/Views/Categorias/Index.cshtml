@@ -1,0 +1,81 @@
+@{
+    ViewData["Title"] = "Categorías";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/categorias.css" asp-append-version="true" />
+}
+
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
+    <div>
+        <h1 class="h3 mb-0">Categorías</h1>
+        <p class="text-muted small mb-0">Mantenimiento de categorías de productos.</p>
+    </div>
+    <button type="button" class="btn btn-yipis" id="btnNuevaCategoria">Nueva categoría</button>
+</div>
+
+<div class="card border-0 shadow-sm mb-3">
+    <div class="card-body">
+        <form id="formFiltros" class="row g-2 align-items-end" novalidate>
+            <div class="col-md-8">
+                <label for="filtroTexto" class="form-label small mb-1">Buscar por nombre</label>
+                <input type="search" class="form-control" id="filtroTexto" maxlength="80" placeholder="Ej. helados" autocomplete="off" />
+            </div>
+            <div class="col-md-4 d-grid">
+                <button type="button" class="btn btn-outline-secondary" id="btnLimpiarFiltros">Limpiar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th scope="col">Nombre</th>
+                    <th scope="col">Estado</th>
+                    <th scope="col" class="text-end">Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="tbodyCategorias"></tbody>
+        </table>
+    </div>
+    <div class="card-footer bg-white d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
+        <span class="small text-muted" id="resumenCategorias"></span>
+        <nav aria-label="Paginación de categorías">
+            <ul class="pagination pagination-sm mb-0" id="paginacionCategorias"></ul>
+        </nav>
+    </div>
+</div>
+
+<div class="modal fade" id="modalCategoria" tabindex="-1" aria-labelledby="modalCategoriaTitulo" aria-hidden="true">
+    <div class="modal-dialog">
+        <form class="modal-content" id="formCategoria" novalidate>
+            <div class="modal-header">
+                <h2 class="modal-title h5" id="modalCategoriaTitulo">Nueva categoría</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-danger d-none" id="errorCategoria" role="alert"></div>
+                <input type="hidden" id="categoriaId" />
+                <div class="mb-3">
+                    <label for="categoriaNombre" class="form-label">Nombre</label>
+                    <input type="text" class="form-control" id="categoriaNombre" maxlength="80" required />
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="categoriaEstado" checked />
+                    <label class="form-check-label" for="categoriaEstado">Categoría activa</label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="submit" class="btn btn-yipis" id="btnGuardarCategoria">Guardar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/categorias.js" asp-append-version="true"></script>
+}
