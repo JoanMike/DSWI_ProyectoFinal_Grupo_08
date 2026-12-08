@@ -2,14 +2,14 @@
 setlocal
 set SERVIDOR=localhost
 
-sqlcmd -S %SERVIDOR% -E -b -f 65001 -i "%~dp0\01_schema.sql"
+sqlcmd -I -S %SERVIDOR% -E -b -f 65001 -i "%~dp0\01_schema.sql"
 if errorlevel 1 goto error
 
-sqlcmd -S %SERVIDOR% -E -b -d YipisDB -f 65001 -i "%~dp0\02_seed.sql"
+sqlcmd -I -S %SERVIDOR% -E -b -d YipisDB -f 65001 -i "%~dp0\02_seed.sql"
 if errorlevel 1 goto error
 
 for %%f in ("%~dp0\sp\*.sql") do (
-    sqlcmd -S %SERVIDOR% -E -b -d YipisDB -f 65001 -i "%%~ff"
+    sqlcmd -I -S %SERVIDOR% -E -b -d YipisDB -f 65001 -i "%%~ff"
     if errorlevel 1 goto error
 )
 
