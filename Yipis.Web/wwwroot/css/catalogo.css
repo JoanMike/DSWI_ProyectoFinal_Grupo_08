@@ -1,0 +1,28 @@
+.catalogo-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 7rem;
+    font-size: 2.75rem;
+    font-weight: 800;
+    color: #fff;
+    background: linear-gradient(135deg, var(--yipis-azul-claro), var(--yipis-rosa));
+    border-top-left-radius: .75rem;
+    border-top-right-radius: .75rem;
+}
+
+.catalogo-agotado .catalogo-cabecera {
+    background: #adb5bd;
+}
+
+.catalogo-precio {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--yipis-azul);
+}
+
+.catalogo-vacio {
+    padding: 3rem 1rem;
+    text-align: center;
+    color: #6c757d;
+}

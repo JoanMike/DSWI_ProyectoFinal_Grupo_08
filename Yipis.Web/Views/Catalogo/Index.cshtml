@@ -1,0 +1,45 @@
+@{
+    ViewData["Title"] = "Catálogo";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/catalogo.css" asp-append-version="true" />
+}
+
+<div class="mb-3">
+    <h1 class="h3 mb-0">Catálogo</h1>
+    <p class="text-muted small mb-0">Elige tus helados, paletas, toppings y bebidas.</p>
+</div>
+
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-body">
+        <form id="formFiltrosCatalogo" class="row g-2 align-items-end" novalidate>
+            <div class="col-md-6">
+                <label for="catalogoTexto" class="form-label small mb-1">Buscar</label>
+                <input type="search" class="form-control" id="catalogoTexto" maxlength="120" placeholder="Ej. fresa" autocomplete="off" />
+            </div>
+            <div class="col-md-4">
+                <label for="catalogoCategoria" class="form-label small mb-1">Categoría</label>
+                <select class="form-select" id="catalogoCategoria">
+                    <option value="">Todas</option>
+                </select>
+            </div>
+            <div class="col-md-2 d-grid">
+                <button type="button" class="btn btn-outline-secondary" id="btnLimpiarCatalogo">Limpiar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="row g-3" id="gridCatalogo"></div>
+
+<div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mt-4">
+    <span class="small text-muted" id="resumenCatalogo"></span>
+    <nav aria-label="Paginación del catálogo">
+        <ul class="pagination pagination-sm mb-0" id="paginacionCatalogo"></ul>
+    </nav>
+</div>
+
+@section Scripts {
+    <script src="~/js/catalogo.js" asp-append-version="true"></script>
+}

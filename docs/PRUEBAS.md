@@ -109,6 +109,18 @@
 | V07 | Producto inactivo | Producto con `Estado` 0 | Error 50001 | 50001, producto no disponible | SQL | Gabriela |
 | V08 | Rollback completo | Después de las pruebas | Sin ventas ni movimientos nuevos | 5 clientes, 0 ventas, 0 detalles, 0 movimientos y stock 40 | SQL | Gabriela |
 
+## Catálogo
+
+| ID | Caso | Datos | Resultado esperado | Resultado obtenido | Evidencia | Responsable |
+|---|---|---|---|---|---|---|
+| K01 | Listar catálogo | GET `/api/catalogo?pagina=1&tamano=8` con cualquier perfil | 200, hasta 8 ítems y `totalFilas` | Pendiente | API | Jeanpierre |
+| K02 | Catálogo sin token | GET `/api/catalogo` | 401 | Pendiente | API | Jeanpierre |
+| K03 | Filtro por categoría | `idCategoria` válido | 200, solo productos de esa categoría | Pendiente | API y navegador | Jeanpierre |
+| K04 | Búsqueda por texto | `texto=fresa` | 200, solo coincidencias | Pendiente | API y navegador | Jeanpierre |
+| K05 | Producto dado de baja | Producto con `Estado` 0 | No aparece en el catálogo | Pendiente | API y navegador | Jeanpierre |
+| K06 | Categorías para cliente | GET `/api/catalogo/categorias` con token de Cliente | 200 con categorías activas | Pendiente | API | Jeanpierre |
+| K07 | Stock de un producto | GET `/api/productos/{id}/stock` con token de Cliente | 200 con `stock` y `estado` | Pendiente | API | Jeanpierre |
+
 ## Próximos módulos
 
 Las pruebas de catálogo, carrito, API de venta, comprobante, mis compras, inventario y reportes se agregan cuando se implementen.

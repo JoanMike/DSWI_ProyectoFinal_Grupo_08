@@ -260,3 +260,18 @@ Authorization: Bearer {{token}}
 ### Usuarios: no puede eliminarse a sí mismo
 DELETE {{host}}/api/usuarios/1
 Authorization: Bearer {{token}}
+
+### Catalogo: listar
+GET {{host}}/api/catalogo?pagina=1&tamano=8
+Authorization: Bearer {{token}}
+
+### Catalogo: filtrar por categoria y texto
+GET {{host}}/api/catalogo?idCategoria=1&texto=fresa&pagina=1&tamano=8
+Authorization: Bearer {{token}}
+
+### Catalogo: categorias
+GET {{host}}/api/catalogo/categorias
+Authorization: Bearer {{token}}
+
+### Catalogo: sin token
+GET {{host}}/api/catalogo
