@@ -1,0 +1,68 @@
+@{
+    ViewData["Title"] = "Inventario";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/inventario.css" asp-append-version="true" />
+}
+
+<div class="mb-3">
+    <h1 class="h3 mb-0">Inventario</h1>
+    <p class="text-muted small mb-0">Ingreso de stock y alertas de productos por reponer.</p>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <h2 class="h6 text-uppercase text-muted mb-3">Registrar ingreso</h2>
+                <div class="alert alert-danger d-none" id="errorIngreso" role="alert"></div>
+                <form id="formIngreso" novalidate>
+                    <div class="mb-3">
+                        <label for="ingresoProducto" class="form-label">Producto</label>
+                        <select class="form-select" id="ingresoProducto" required>
+                            <option value="">Selecciona un producto</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="ingresoCantidad" class="form-label">Cantidad</label>
+                        <input type="number" class="form-control" id="ingresoCantidad" min="1" max="100000" step="1" required />
+                    </div>
+                    <div class="mb-3">
+                        <label for="ingresoMotivo" class="form-label">Motivo</label>
+                        <input type="text" class="form-control" id="ingresoMotivo" maxlength="150" placeholder="Ej. Compra a proveedor" />
+                    </div>
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-yipis" id="btnRegistrarIngreso">Registrar ingreso</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body pb-0">
+                <h2 class="h6 text-uppercase text-muted mb-0">Alertas de stock bajo</h2>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th scope="col">Producto</th>
+                            <th scope="col">Categoría</th>
+                            <th scope="col" class="text-end">Stock</th>
+                            <th scope="col" class="text-end">Mínimo</th>
+                            <th scope="col" class="text-end">Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbodyAlertas"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/inventario.js" asp-append-version="true"></script>
+}

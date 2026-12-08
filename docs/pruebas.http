@@ -275,3 +275,40 @@ Authorization: Bearer {{token}}
 
 ### Catalogo: sin token
 GET {{host}}/api/catalogo
+
+### Inventario: ingreso de stock
+POST {{host}}/api/inventario/ingreso
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "idProducto": 2,
+  "cantidad": 10,
+  "motivo": "Compra a proveedor"
+}
+
+### Inventario: cantidad invalida
+POST {{host}}/api/inventario/ingreso
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "idProducto": 2,
+  "cantidad": 0,
+  "motivo": "Prueba"
+}
+
+### Inventario: producto inexistente
+POST {{host}}/api/inventario/ingreso
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "idProducto": 9999,
+  "cantidad": 5,
+  "motivo": "Prueba"
+}
+
+### Inventario: alertas de stock bajo
+GET {{host}}/api/inventario/alertas
+Authorization: Bearer {{token}}

@@ -121,6 +121,18 @@
 | K06 | Categorías para cliente | GET `/api/catalogo/categorias` con token de Cliente | 200 con categorías activas | Pendiente | API | Jeanpierre |
 | K07 | Stock de un producto | GET `/api/productos/{id}/stock` con token de Cliente | 200 con `stock` y `estado` | Pendiente | API | Jeanpierre |
 
+## Inventario
+
+| ID | Caso | Datos | Resultado esperado | Resultado obtenido | Evidencia | Responsable |
+|---|---|---|---|---|---|---|
+| I01 | Ingreso de stock | POST `/api/inventario/ingreso` con cantidad 10 y motivo | 200 con `stockNuevo` y un movimiento de tipo Ingreso | Pendiente | API y base de datos | Jeanpierre |
+| I02 | Cantidad inválida | Cantidad 0 o negativa | 400 con mensaje | Pendiente | API | Jeanpierre |
+| I03 | Producto inexistente | `idProducto` 9999 | 404 con mensaje | Pendiente | API | Jeanpierre |
+| I04 | Cliente en inventario | POST con token de Cliente | 403 | Pendiente | API | Jeanpierre |
+| I05 | Alertas de stock bajo | GET `/api/inventario/alertas` | 200, solo productos con `Stock` menor o igual al mínimo | Pendiente | API y navegador | Jeanpierre |
+| I06 | Alerta desaparece tras reponer | Ingreso que supera el mínimo | El producto sale de las alertas | Pendiente | Navegador | Jeanpierre |
+| I07 | Movimiento registrado | Consulta a `MovimientoInventario` después del ingreso | Fila nueva con producto, usuario, tipo y cantidad | Pendiente | Base de datos | Jeanpierre |
+
 ## Próximos módulos
 
 Las pruebas de catálogo, carrito, API de venta, comprobante, mis compras, inventario y reportes se agregan cuando se implementen.

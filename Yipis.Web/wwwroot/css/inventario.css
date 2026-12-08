@@ -1,0 +1,9 @@
+.inventario-vacio {
+    padding: 2rem 1rem;
+    text-align: center;
+    color: #6c757d;
+}
+
+.inventario-acciones {
+    white-space: nowrap;
+}
