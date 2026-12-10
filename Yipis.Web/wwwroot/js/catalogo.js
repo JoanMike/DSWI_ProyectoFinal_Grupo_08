@@ -208,7 +208,9 @@ window.Catalogo = (function () {
         await cargar();
     }
 
-    return { init };
+    return { init, cargar };
 })();
+
+window.cargarCatalogo = () => Catalogo.cargar();
 
 document.addEventListener('DOMContentLoaded', () => Catalogo.init());
