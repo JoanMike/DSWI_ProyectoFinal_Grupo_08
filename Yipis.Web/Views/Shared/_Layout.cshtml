@@ -46,6 +46,9 @@
                         <li class="nav-item" data-perfil="Administrador">
                             <a class="nav-link @(controladorActual == "Usuarios" ? "active" : "")" asp-controller="Usuarios" asp-action="Index">Usuarios</a>
                         </li>
+                        <li class="nav-item" data-perfil="Cliente">
+                            <a class="nav-link" href="/Ventas/MisCompras">Mis compras</a>
+                        </li>
                     </ul>
                     <div class="d-flex align-items-center gap-2">
                         <span class="navbar-text text-white opacity-75 small" data-nombre></span>

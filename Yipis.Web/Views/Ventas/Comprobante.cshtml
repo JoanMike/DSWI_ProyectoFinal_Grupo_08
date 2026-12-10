@@ -1,0 +1,64 @@
+﻿@{
+    ViewData["Title"] = "Comprobante de venta";
+    var ventaId = ViewBag.VentaId;
+}
+
+<div class="container py-4" id="comprobanteRoot" data-venta-id="@ventaId">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4 d-print-none">
+        <h2 class="mb-0">Comprobante de venta</h2>
+        <div class="d-flex gap-2">
+            <a href="/Ventas/MisCompras" class="btn btn-outline-secondary" data-perfil="Cliente">Mis compras</a>
+            <a href="/Catalogo" class="btn btn-outline-primary">Ir al catálogo</a>
+            <button type="button" class="btn btn-yipis" id="btnImprimirComprobante">Imprimir</button>
+        </div>
+    </div>
+
+    <div id="comprobanteAlerta" class="alert alert-danger d-none" role="alert"></div>
+
+    <div class="card shadow-sm" id="comprobanteCard">
+        <div class="card-body p-4">
+            <div class="row border-bottom pb-3 mb-3 g-3">
+                <div class="col-md-6">
+                    <div class="text-muted small">Comprobante N°</div>
+                    <div class="fs-5 fw-bold" id="compIdVenta">-</div>
+                    <div class="text-muted small mt-2">Estado</div>
+                    <div class="fw-semibold" id="compEstado">-</div>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <div class="text-muted small">Fecha de emisión</div>
+                    <div class="fw-semibold" id="compFecha">-</div>
+                    <div class="text-muted small mt-2">Cliente</div>
+                    <div class="fw-semibold" id="compCliente">-</div>
+                    <div class="text-muted small mt-1">Registrado por</div>
+                    <div id="compUsuario">-</div>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th class="text-end">Precio unit.</th>
+                            <th class="text-center">Cantidad</th>
+                            <th class="text-end">Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody id="compDetalleBody">
+                        <tr>
+                            <td colspan="4" class="text-center text-muted py-4">Cargando comprobante...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="d-flex justify-content-end border-top pt-3 mt-2">
+                <div class="fs-5 fw-bold">Total: <span id="compTotal">S/ 0.00</span></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script src="~/js/comprobante.js" asp-append-version="true"></script>
+}
