@@ -8,6 +8,22 @@
     background-color: #fff3cd;
 }
 
-.producto-acciones .btn {
-    min-width: 5.5rem;
+.producto-acciones {
+    white-space: nowrap;
+}
+
+@media (max-width: 576px) {
+    .table th:nth-child(5),
+    .table td:nth-child(5) {
+        display: none;
+    }
+
+    .producto-acciones .btn {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        margin: 0 0 0.25rem 0;
+        padding: 0.15rem 0.4rem;
+        font-size: 0.75rem;
+    }
 }
