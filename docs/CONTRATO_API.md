@@ -15,6 +15,8 @@
 
 ## Implementado
 
+Todos los módulos del contrato están implementados.
+
 | Método | Ruta | Roles | Solicitud | Respuesta |
 |---|---|---|---|---|
 | POST | `/api/auth/login` | Anónimo | `LoginRequest` | `LoginResponse` |
