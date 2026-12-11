@@ -8,6 +8,9 @@ if errorlevel 1 goto error
 sqlcmd -I -S %SERVIDOR% -E -b -d YipisDB -f 65001 -i "%~dp0\02_seed.sql"
 if errorlevel 1 goto error
 
+sqlcmd -I -S %SERVIDOR% -E -b -d YipisDB -f 65001 -i "%~dp0\04_demo_ventas.sql"
+if errorlevel 1 goto error
+
 echo Datos de demostracion restaurados.
 exit /b 0
 

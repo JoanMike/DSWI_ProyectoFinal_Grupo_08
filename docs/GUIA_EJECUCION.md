@@ -21,6 +21,8 @@ cd db
 03_reset_demo.bat
 ```
 
+El reset deja 5 clientes, 12 productos y 30 ventas de demostración para que los reportes tengan varias páginas.
+
 ## Configuración local
 
 Cada integrante puede copiar `appsettings.Development.example.json` a `appsettings.Development.json` en `Yipis.Api` y en `Yipis.Web` si necesita cambiar la cadena de conexión o la URL del API. Ese archivo no se sube al repositorio.

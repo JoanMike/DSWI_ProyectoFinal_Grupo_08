@@ -110,7 +110,7 @@
 | V05 | Cliente inexistente | `@IdCliente` 99999 | Error 50005 | 50005, "El cliente no existe." | SQL | Gabriela |
 | V06 | Producto inexistente | `idProducto` 99999 | Error 50005 | 50005, "Uno o más productos no existen." | SQL | Gabriela |
 | V07 | Producto inactivo | Producto con `Estado` 0 | Error 50001 | 50001, producto no disponible | SQL | Gabriela |
-| V08 | Rollback completo | Después de las pruebas | Sin ventas ni movimientos nuevos | 5 clientes, 0 ventas, 0 detalles, 0 movimientos y stock 40 | SQL | Gabriela |
+| V08 | Rollback completo | Después de las pruebas | Sin ventas ni movimientos nuevos | 30 ventas, 48 detalles y 48 movimientos de demostración; sin venta nueva por la prueba | SQL | Gabriela |
 
 | V09 | Venta de cliente por API | Cliente envía solo `items`, sin `idCliente` | 201 con la venta del cliente del token | 201, venta 4, `idCliente` 1 y total S/ 7.50 | API | José Miguel |
 | V10 | Cliente intenta otro cliente | Cliente envía `idCliente` 2 | Se ignora el cuerpo y se usa el cliente del token | 201, venta 7, `idCliente` 1 | API | José Miguel |
@@ -166,7 +166,8 @@
 | R09 | Reporte de ventas en la vista | Vendedor abre Reportes > Ventas con datos de prueba | Tabla, filtros, total vendido y paginación | 4 ventas, total S/ 21.00, combos de clientes y usuarios | Navegador | José Miguel |
 | R10 | Reporte de inventario en la vista | Admin abre Reportes > Inventario | Tabla, filtros y paginación | 10 productos de 12, filtro de stock bajo con 2 y limpieza con 10 | Navegador | José Miguel |
 | R11 | Revisión del reporte de inventario | Helados con "fresa", solo categoría, página 2 y Limpiar | Filtros combinados, paginación y limpieza correctos | 1 producto (Helado de fresa), 4 de Helados, página 2 con "11 a 12 de 12" y Siguiente deshabilitado, y Limpiar vuelve a 10 de 12 | Navegador | Jeanpierre |
+| R12 | Datos de demostración | Ejecutar `03_reset_demo.bat` y consultar ventas | 30 ventas y reporte con 3 páginas | 30 ventas, 48 detalles, total S/ 284.00 y 3 páginas de 10 | API y base de datos | José Miguel |
 
 ## Cierre
 
-Las pruebas anteriores cubren los módulos implementados. La base se restaura con `db/03_reset_demo.bat` antes de la demostración.
+Las pruebas anteriores cubren los módulos implementados. La base se restaura con `db/03_reset_demo.bat` antes de la demostración y deja 30 ventas de demostración para que los reportes tengan varias páginas.
