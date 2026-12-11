@@ -37,7 +37,6 @@ window.Carrito = (() => {
                 if (resp && typeof resp.stock === 'number') return resp.stock;
             }
         } catch {
-            // Si el endpoint no responde, usa el stock recibido del catálogo
         }
         return Number(stockFallback ?? 0);
     }

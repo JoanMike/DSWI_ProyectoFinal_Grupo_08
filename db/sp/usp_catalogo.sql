@@ -1,6 +1,10 @@
 USE YipisDB;
 GO
 
+SET QUOTED_IDENTIFIER ON;
+SET ANSI_NULLS ON;
+GO
+
 CREATE OR ALTER PROCEDURE dbo.usp_Catalogo_Listar
     @IdCategoria INT = NULL,
     @Texto VARCHAR(120) = NULL,

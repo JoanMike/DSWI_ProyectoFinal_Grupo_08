@@ -312,3 +312,42 @@ Authorization: Bearer {{token}}
 ### Inventario: alertas de stock bajo
 GET {{host}}/api/inventario/alertas
 Authorization: Bearer {{token}}
+
+### Ventas: registrar con cliente
+POST {{host}}/api/ventas
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "items": [
+    { "idProducto": 1, "cantidad": 1 }
+  ]
+}
+
+### Ventas: comprobante
+GET {{host}}/api/ventas/1
+Authorization: Bearer {{token}}
+
+### Ventas: mis compras
+GET {{host}}/api/ventas/mias?pagina=1&tamano=10
+Authorization: Bearer {{token}}
+
+### Reportes: ventas
+GET {{host}}/api/reportes/ventas?pagina=1&tamano=10
+Authorization: Bearer {{token}}
+
+### Reportes: ventas con filtros
+GET {{host}}/api/reportes/ventas?desde=2026-12-01&hasta=2026-12-31&estado=Registrada
+Authorization: Bearer {{token}}
+
+### Reportes: ventas con fechas invertidas
+GET {{host}}/api/reportes/ventas?desde=2026-12-31&hasta=2026-12-01
+Authorization: Bearer {{token}}
+
+### Reportes: inventario
+GET {{host}}/api/reportes/inventario?pagina=1&tamano=10
+Authorization: Bearer {{token}}
+
+### Reportes: inventario con stock bajo
+GET {{host}}/api/reportes/inventario?soloStockBajo=true
+Authorization: Bearer {{token}}

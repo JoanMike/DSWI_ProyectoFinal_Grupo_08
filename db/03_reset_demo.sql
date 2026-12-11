@@ -1,6 +1,10 @@
 USE YipisDB;
 GO
 
+SET QUOTED_IDENTIFIER ON;
+SET ANSI_NULLS ON;
+GO
+
 DELETE FROM dbo.MovimientoInventario;
 DELETE FROM dbo.DetalleVenta;
 DELETE FROM dbo.Venta;

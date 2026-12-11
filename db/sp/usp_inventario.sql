@@ -1,6 +1,10 @@
 USE YipisDB;
 GO
 
+SET QUOTED_IDENTIFIER ON;
+SET ANSI_NULLS ON;
+GO
+
 CREATE OR ALTER PROCEDURE dbo.usp_IngresoStock
     @IdProducto INT,
     @IdUsuario INT,

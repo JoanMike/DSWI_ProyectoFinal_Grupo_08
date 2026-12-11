@@ -109,30 +109,55 @@
 | V07 | Producto inactivo | Producto con `Estado` 0 | Error 50001 | 50001, producto no disponible | SQL | Gabriela |
 | V08 | Rollback completo | Después de las pruebas | Sin ventas ni movimientos nuevos | 5 clientes, 0 ventas, 0 detalles, 0 movimientos y stock 40 | SQL | Gabriela |
 
+| V09 | Venta de cliente por API | Cliente envía solo `items`, sin `idCliente` | 201 con la venta del cliente del token | 201, venta 4, `idCliente` 1 y total S/ 7.50 | API | José Miguel |
+| V10 | Cliente intenta otro cliente | Cliente envía `idCliente` 2 | Se ignora el cuerpo y se usa el cliente del token | 201, venta 7, `idCliente` 1 | API | José Miguel |
+| V11 | Venta de vendedor a cliente | Vendedor envía `idCliente` 2 | 201 y comprobante visible para el vendedor | 201, venta 5, cliente Carlos Pérez y consulta 200 | API | José Miguel |
+| V12 | Cliente consulta venta ajena | Cliente 1 consulta la venta 5 del cliente 2 | 403 | 403, "No tienes permiso para esta operación." | API | José Miguel |
+| V13 | Venta sin stock suficiente | Producto 2 con cantidad 99999 | 409 y sin cambios | 409, stock disponible 18 y sin venta nueva | API | José Miguel |
+| V14 | Carrito vacío por API | `items: []` | 400 | 400, "El carrito no contiene productos." | API | José Miguel |
+| V15 | Producto inexistente por API | `idProducto` 9999 | 400 | 400, "Uno o más productos no existen." | API | José Miguel |
+| V16 | Compra desde el navegador | Cliente agrega un producto y confirma | Venta creada y comprobante con nombres y total | Venta 6, Agua mineral, María López y total S/ 3.00 | Navegador | José Miguel |
+| V17 | Historial de compras | Cliente abre Mis compras | Lista sus ventas con paginación | 2 compras, "Mostrando 2 de 2" y página 1 de 1 | Navegador | José Miguel |
+
 ## Catálogo
 
 | ID | Caso | Datos | Resultado esperado | Resultado obtenido | Evidencia | Responsable |
 |---|---|---|---|---|---|---|
-| K01 | Listar catálogo | GET `/api/catalogo?pagina=1&tamano=8` con cualquier perfil | 200, hasta 8 ítems y `totalFilas` | Pendiente | API | Jeanpierre |
-| K02 | Catálogo sin token | GET `/api/catalogo` | 401 | Pendiente | API | Jeanpierre |
-| K03 | Filtro por categoría | `idCategoria` válido | 200, solo productos de esa categoría | Pendiente | API y navegador | Jeanpierre |
-| K04 | Búsqueda por texto | `texto=fresa` | 200, solo coincidencias | Pendiente | API y navegador | Jeanpierre |
-| K05 | Producto dado de baja | Producto con `Estado` 0 | No aparece en el catálogo | Pendiente | API y navegador | Jeanpierre |
-| K06 | Categorías para cliente | GET `/api/catalogo/categorias` con token de Cliente | 200 con categorías activas | Pendiente | API | Jeanpierre |
-| K07 | Stock de un producto | GET `/api/productos/{id}/stock` con token de Cliente | 200 con `stock` y `estado` | Pendiente | API | Jeanpierre |
+| K01 | Listar catálogo | GET `/api/catalogo?pagina=1&tamano=8` con cliente | 200, hasta 8 ítems y `totalFilas` | 200, 8 ítems, 12 en total y 2 páginas | API y navegador | Jeanpierre |
+| K02 | Catálogo sin token | GET `/api/catalogo` | 401 | 401, "Debes iniciar sesión." | API | Jeanpierre |
+| K03 | Filtro por categoría | `idCategoria=1` | 200, solo productos de esa categoría | 200 con 4 productos de Helados | API | Jeanpierre |
+| K04 | Búsqueda por texto | `texto=fresa` | 200, solo coincidencias | 200 con 2 productos y 2 tarjetas en el navegador | API y navegador | Jeanpierre |
+| K05 | Producto dado de baja | Producto con `Estado` 0 | No aparece en el catálogo | 0 resultados tras dar de baja el producto de prueba | API | Jeanpierre |
+| K06 | Categorías para cliente | GET `/api/catalogo/categorias` con token de Cliente | 200 con categorías activas | 200 con 4 categorías | API | Jeanpierre |
+| K07 | Stock de un producto | GET `/api/productos/1/stock` con token de Cliente | 200 con `stock` y `estado` | 200, stock y estado del producto | API | Jeanpierre |
 
 ## Inventario
 
 | ID | Caso | Datos | Resultado esperado | Resultado obtenido | Evidencia | Responsable |
 |---|---|---|---|---|---|---|
-| I01 | Ingreso de stock | POST `/api/inventario/ingreso` con cantidad 10 y motivo | 200 con `stockNuevo` y un movimiento de tipo Ingreso | Pendiente | API y base de datos | Jeanpierre |
-| I02 | Cantidad inválida | Cantidad 0 o negativa | 400 con mensaje | Pendiente | API | Jeanpierre |
-| I03 | Producto inexistente | `idProducto` 9999 | 404 con mensaje | Pendiente | API | Jeanpierre |
-| I04 | Cliente en inventario | POST con token de Cliente | 403 | Pendiente | API | Jeanpierre |
-| I05 | Alertas de stock bajo | GET `/api/inventario/alertas` | 200, solo productos con `Stock` menor o igual al mínimo | Pendiente | API y navegador | Jeanpierre |
-| I06 | Alerta desaparece tras reponer | Ingreso que supera el mínimo | El producto sale de las alertas | Pendiente | Navegador | Jeanpierre |
-| I07 | Movimiento registrado | Consulta a `MovimientoInventario` después del ingreso | Fila nueva con producto, usuario, tipo y cantidad | Pendiente | Base de datos | Jeanpierre |
+| I01 | Ingreso de stock | POST `/api/inventario/ingreso` con cantidad 10 y motivo | 200 con `stockNuevo` y un movimiento de tipo Ingreso | 200, `stockNuevo` 18 y movimiento de Ingreso con 10 unidades | API y base de datos | Jeanpierre |
+| I02 | Cantidad inválida | Cantidad 0 o negativa | 400 con mensaje | 400, "La cantidad debe estar entre 1 y 100000." | API | Jeanpierre |
+| I03 | Producto inexistente | `idProducto` 9999 | 404 con mensaje | 404, "El producto no existe." | API | Jeanpierre |
+| I04 | Cliente en inventario | POST con token de Cliente | 403 | 403, "No tienes permiso para esta operación." | API | Jeanpierre |
+| I05 | Alertas de stock bajo | GET `/api/inventario/alertas` | 200, solo productos con `Stock` menor o igual al mínimo | 200 con 3 alertas iniciales | API y navegador | Jeanpierre |
+| I06 | Alerta desaparece tras reponer | Ingreso que supera el mínimo | El producto sale de las alertas | Las alertas pasaron de 3 a 2 tras el ingreso | API y navegador | Jeanpierre |
+| I07 | Movimiento registrado | Consulta a `MovimientoInventario` después del ingreso | Fila nueva con producto, usuario, tipo y cantidad | Movimiento de Ingreso con producto 2, cantidad 10 y motivo de prueba; otro ingreso de 5 desde la interfaz | Base de datos y navegador | Jeanpierre |
 
-## Próximos módulos
+## Reportes
 
-Las pruebas de catálogo, carrito, API de venta, comprobante, mis compras, inventario y reportes se agregan cuando se implementen.
+| ID | Caso | Datos | Resultado esperado | Resultado obtenido | Evidencia | Responsable |
+|---|---|---|---|---|---|---|
+| R01 | Reporte de ventas | GET `/api/reportes/ventas` con admin | 200 con ítems, total de filas y total vendido | 200, ventas con cliente, documento, ítems y `totalVendido` | API | José Miguel |
+| R02 | Paginación del reporte | `pagina=2&tamano=1` | Página distinta y mismo total de filas | 200, una fila distinta y el mismo total | API | José Miguel |
+| R03 | Filtro por cliente y usuario | `idCliente=1` e `idUsuario=4` | Solo las ventas del filtro | 200, ventas de María López | API | José Miguel |
+| R04 | Fechas invertidas | `desde=2026-12-10&hasta=2026-12-01` | 400 | 400, "La fecha 'desde' no puede ser mayor que 'hasta'." | API | José Miguel |
+| R05 | Estado inválido | `estado=Invalida` | 400 | 400, "El estado debe ser Registrada o Anulada." | API | José Miguel |
+| R06 | Permisos de reportes | Cliente en ventas y vendedor en inventario | 403 | 403 en ambas llamadas | API | José Miguel |
+| R07 | Reporte de inventario | GET `/api/reportes/inventario` con admin | 200 con productos y paginación | 10 productos de 12, página 2 disponible | API y navegador | José Miguel |
+| R08 | Reporte de inventario bajo | `soloStockBajo=true` | Solo productos con `Stock <= StockMinimo` | 2 productos, ambos con insignia "Stock bajo" | API y navegador | José Miguel |
+| R09 | Reporte de ventas en la vista | Vendedor abre Reportes > Ventas con datos de prueba | Tabla, filtros, total vendido y paginación | 4 ventas, total S/ 21.00, combos de clientes y usuarios | Navegador | José Miguel |
+| R10 | Reporte de inventario en la vista | Admin abre Reportes > Inventario | Tabla, filtros y paginación | 10 productos de 12, filtro de stock bajo con 2 y limpieza con 10 | Navegador | José Miguel |
+
+## Cierre
+
+Las pruebas anteriores cubren los módulos implementados. La base se restaura con `db/03_reset_demo.bat` antes de la demostración.

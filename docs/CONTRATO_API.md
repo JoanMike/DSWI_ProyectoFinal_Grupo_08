@@ -5,7 +5,7 @@
 - URL base local: `http://localhost:5080`
 - Formato: JSON en solicitud y respuesta.
 - Nombres JSON en camelCase: `idUsuario`, `idCliente`, `totalFilas`.
-- Autenticación: `Authorization: Bearer <token>`.
+- Autenticación: `Authorization: Bearer {token}`.
 - Fechas: ISO 8601 para fecha y hora; `YYYY-MM-DD` en filtros de reporte.
 - Moneda: decimal en JSON; `S/ 12.50` en la interfaz.
 - Paginación: `pagina` empieza en 1, `tamano` por defecto 10 y máximo 50.
@@ -149,15 +149,85 @@ No se puede dar de baja una categoría con productos activos.
 
 La clave es obligatoria al crear. En la edición se puede omitir para conservar la actual. El administrador no puede eliminarse a sí mismo, desactivarse ni cambiarse el perfil.
 
-## Pendiente por módulo
+## Catálogo
 
-| Método | Ruta | Roles | Módulo | Dueño |
+| Método | Ruta | Roles | Solicitud | Respuesta |
 |---|---|---|---|---|
-| GET | `/api/catalogo` | Autenticado | Catálogo | Jeanpierre |
-| POST | `/api/ventas` | Cliente, Vendedor, Administrador | Ventas | Gabriela |
-| GET | `/api/ventas/{id}` | Cliente propietario, Vendedor, Administrador | Ventas | Gabriela |
-| GET | `/api/ventas/mias` | Cliente | Ventas | Gabriela |
-| POST | `/api/inventario/ingreso` | Vendedor, Administrador | Inventario | Jeanpierre |
-| GET | `/api/inventario/alertas` | Vendedor, Administrador | Inventario | Jeanpierre |
-| GET | `/api/reportes/ventas` | Vendedor, Administrador | Reportes | Gabriela |
-| GET | `/api/reportes/inventario` | Administrador | Reportes | Jeanpierre |
+| GET | `/api/catalogo` | Autenticado | `idCategoria`, `texto`, `pagina`, `tamano` | `PagedResult<CatalogoItemDto>` |
+| GET | `/api/catalogo/categorias` | Autenticado | Ninguna | `CategoriaComboDto[]` |
+
+El catálogo solo devuelve productos y categorías activos.
+
+## Ventas
+
+| Método | Ruta | Roles | Solicitud | Respuesta |
+|---|---|---|---|---|
+| POST | `/api/ventas` | Cliente, Vendedor, Administrador | `RegistrarVentaRequest` | 201 `VentaRegistradaDto` |
+| GET | `/api/ventas/{id}` | Cliente propietario, Vendedor, Administrador | Ninguna | `VentaDetalleDto` |
+| GET | `/api/ventas/mias` | Cliente | `pagina`, `tamano` | `PagedResult<VentaResumenDto>` |
+
+### RegistrarVentaRequest
+
+```json
+{
+  "idCliente": 2,
+  "items": [
+    { "idProducto": 1, "cantidad": 2 },
+    { "idProducto": 5, "cantidad": 1 }
+  ]
+}
+```
+
+Cuando el rol es Cliente, la API toma el cliente del token e ignora `idCliente`. Cuando el rol es Vendedor o Administrador, `idCliente` es obligatorio. Si falta stock, la venta se revierte y la API responde 409.
+
+## Inventario
+
+| Método | Ruta | Roles | Solicitud | Respuesta |
+|---|---|---|---|---|
+| POST | `/api/inventario/ingreso` | Vendedor, Administrador | `IngresoStockRequest` | `{ stockNuevo }` |
+| GET | `/api/inventario/alertas` | Vendedor, Administrador | Ninguna | `ProductoStockBajoDto[]` |
+
+### IngresoStockRequest
+
+```json
+{
+  "idProducto": 2,
+  "cantidad": 10,
+  "motivo": "Compra a proveedor"
+}
+```
+
+El ingreso actualiza el stock y registra un movimiento de tipo Ingreso.
+
+## Reportes
+
+| Método | Ruta | Roles | Solicitud | Respuesta |
+|---|---|---|---|---|
+| GET | `/api/reportes/ventas` | Vendedor, Administrador | `desde`, `hasta`, `idCliente`, `idUsuario`, `estado`, `pagina`, `tamano` | `ReporteVentasResponse` |
+| GET | `/api/reportes/inventario` | Administrador | `idCategoria`, `texto`, `soloStockBajo`, `pagina`, `tamano` | `PagedResult<InventarioReporteDto>` |
+
+### ReporteVentasResponse
+
+```json
+{
+  "items": [
+    {
+      "idVenta": 101,
+      "fecha": "2026-12-12T18:30:00",
+      "cliente": "María López",
+      "documento": "45678912",
+      "registradoPor": "José Miguel Maldonado",
+      "items": 2,
+      "total": 23.50,
+      "estado": "Registrada"
+    }
+  ],
+  "pagina": 1,
+  "tamano": 10,
+  "totalFilas": 31,
+  "totalPaginas": 4,
+  "totalVendido": 742.80
+}
+```
+
+Los filtros de fecha usan `YYYY-MM-DD`; si `desde` es mayor que `hasta`, la API responde 400. El total vendido se calcula sobre el conjunto filtrado, no sobre la página. El reporte de inventario acepta `soloStockBajo=true` y devuelve `bajoStock` por producto.

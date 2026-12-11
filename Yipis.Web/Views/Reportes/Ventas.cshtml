@@ -1,0 +1,89 @@
+@{
+    ViewData["Title"] = "Reporte de ventas";
+}
+
+<div class="mb-3">
+    <h1 class="h3 mb-0">Reporte de ventas</h1>
+    <p class="text-muted small mb-0">Consulta las ventas registradas por fecha, cliente, usuario y estado.</p>
+</div>
+
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-body">
+        <form id="formFiltrosVentas" class="row g-2 align-items-end" novalidate>
+            <div class="col-sm-6 col-lg-3">
+                <label for="reporteVentasDesde" class="form-label small mb-1">Desde</label>
+                <input type="date" class="form-control" id="reporteVentasDesde" />
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <label for="reporteVentasHasta" class="form-label small mb-1">Hasta</label>
+                <input type="date" class="form-control" id="reporteVentasHasta" />
+            </div>
+            <div class="col-sm-6 col-lg-2">
+                <label for="reporteVentasCliente" class="form-label small mb-1">Cliente</label>
+                <select class="form-select" id="reporteVentasCliente">
+                    <option value="">Todos</option>
+                </select>
+            </div>
+            <div class="col-sm-6 col-lg-2">
+                <label for="reporteVentasUsuario" class="form-label small mb-1">Registrado por</label>
+                <select class="form-select" id="reporteVentasUsuario">
+                    <option value="">Todos</option>
+                </select>
+            </div>
+            <div class="col-sm-6 col-lg-2">
+                <label for="reporteVentasEstado" class="form-label small mb-1">Estado</label>
+                <select class="form-select" id="reporteVentasEstado">
+                    <option value="">Todos</option>
+                    <option value="Registrada">Registrada</option>
+                    <option value="Anulada">Anulada</option>
+                </select>
+            </div>
+            <div class="col-12 d-flex gap-2 pt-1">
+                <button type="submit" class="btn btn-yipis" id="btnBuscarVentas">Buscar</button>
+                <button type="button" class="btn btn-outline-secondary" id="btnLimpiarVentas">Limpiar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body pb-0">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <span class="small text-muted" id="resumenVentas">Cargando ventas...</span>
+            <span class="small fw-semibold" id="totalVendidoVentas"></span>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th scope="col">Comprobante</th>
+                        <th scope="col">Fecha</th>
+                        <th scope="col">Cliente</th>
+                        <th scope="col">Documento</th>
+                        <th scope="col">Registrado por</th>
+                        <th scope="col" class="text-center">Ítems</th>
+                        <th scope="col">Estado</th>
+                        <th scope="col" class="text-end">Total</th>
+                        <th scope="col" class="text-end">Acción</th>
+                    </tr>
+                </thead>
+                <tbody id="tbodyVentasReporte">
+                    <tr>
+                        <td colspan="9" class="text-center text-muted py-4">Cargando ventas...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 border-top pt-3 mt-3 pb-3">
+            <span class="small text-muted" id="paginaVentasTexto">Página 1</span>
+            <div class="btn-group btn-group-sm" role="group">
+                <button type="button" class="btn btn-outline-secondary" id="btnVentasAnterior" disabled>Anterior</button>
+                <button type="button" class="btn btn-outline-secondary" id="btnVentasSiguiente" disabled>Siguiente</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/reportes-ventas.js" asp-append-version="true"></script>
+}

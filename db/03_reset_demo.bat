@@ -2,10 +2,10 @@
 setlocal
 set SERVIDOR=localhost
 
-sqlcmd -S %SERVIDOR% -E -b -d YipisDB -f 65001 -i "%~dp0\03_reset_demo.sql"
+sqlcmd -I -S %SERVIDOR% -E -b -d YipisDB -f 65001 -i "%~dp0\03_reset_demo.sql"
 if errorlevel 1 goto error
 
-sqlcmd -S %SERVIDOR% -E -b -d YipisDB -f 65001 -i "%~dp0\02_seed.sql"
+sqlcmd -I -S %SERVIDOR% -E -b -d YipisDB -f 65001 -i "%~dp0\02_seed.sql"
 if errorlevel 1 goto error
 
 echo Datos de demostracion restaurados.

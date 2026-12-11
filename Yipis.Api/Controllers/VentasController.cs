@@ -47,7 +47,12 @@ public class VentasController : ControllerBase
         }
         else
         {
-            idCliente = request.IdCliente is > 0 ? request.IdCliente.Value : idUsuario.Value;
+            var idClienteToken = ObtenerIdCliente();
+            if (idClienteToken is null || idClienteToken.Value <= 0)
+            {
+                return BadRequest(new ErrorDto { Mensaje = "El usuario cliente no tiene un cliente vinculado." });
+            }
+            idCliente = idClienteToken.Value;
         }
 
         var registrada = await _ventas.RegistrarAsync(idCliente, idUsuario.Value, request.Items);
@@ -65,11 +70,14 @@ public class VentasController : ControllerBase
         }
 
         var rol = User.FindFirstValue(ClaimTypes.Role) ?? string.Empty;
-        var idUsuario = ObtenerIdUsuario();
 
-        if (rol == "Cliente" && venta.IdUsuario != idUsuario)
+        if (rol == "Cliente")
         {
-            return Forbid();
+            var idCliente = ObtenerIdCliente();
+            if (idCliente is null || venta.IdCliente != idCliente.Value)
+            {
+                return Forbid();
+            }
         }
 
         return Ok(venta);

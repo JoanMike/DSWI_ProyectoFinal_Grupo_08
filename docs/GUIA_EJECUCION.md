@@ -41,6 +41,10 @@ Abrir `http://localhost:5081`.
 
 - API: `http://localhost:5080`
 - Web: `http://localhost:5081`
+- Catálogo: `http://localhost:5081/Catalogo/Index`
+- Inventario: `http://localhost:5081/Inventario/Index`
+- Reporte de ventas: `http://localhost:5081/Reportes/Ventas`
+- Reporte de inventario: `http://localhost:5081/Reportes/Inventario`
 
 ## Usuarios de demostración
 

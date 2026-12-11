@@ -55,8 +55,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         document.getElementById('compIdVenta').textContent = `#${venta.idVenta ?? idVenta}`;
         document.getElementById('compEstado').textContent = venta.estado || 'Registrada';
         document.getElementById('compFecha').textContent = formatearFecha(venta.fechaEmision || venta.fecha || venta.fechaRegistro);
-        document.getElementById('compCliente').textContent = venta.clienteNombre || venta.nombreCliente || (venta.idCliente ? `Cliente #${venta.idCliente}` : '-');
-        document.getElementById('compUsuario').textContent = venta.usuarioNombre || venta.nombreUsuario || (venta.idUsuario ? `Usuario #${venta.idUsuario}` : '-');
+        document.getElementById('compCliente').textContent = venta.cliente || venta.clienteNombre || venta.nombreCliente || (venta.idCliente ? `Cliente #${venta.idCliente}` : '-');
+        document.getElementById('compUsuario').textContent = venta.usuario || venta.usuarioNombre || venta.nombreUsuario || (venta.idUsuario ? `Usuario #${venta.idUsuario}` : '-');
 
         const items = Array.isArray(venta.items) ? venta.items : (Array.isArray(venta.detalles) ? venta.detalles : []);
         const tbody = document.getElementById('compDetalleBody');
@@ -65,7 +65,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             tbody.innerHTML = '<tr><td colspan="4" class="text-center text-muted py-4">No hay ítems en este comprobante.</td></tr>';
         } else {
             tbody.innerHTML = items.map((item) => {
-                const nombre = item.productoNombre || item.nombreProducto || item.nombre || `Producto #${item.idProducto}`;
+                const nombre = item.producto || item.productoNombre || item.nombreProducto || item.nombre || `Producto #${item.idProducto}`;
                 const precio = Number(item.precioUnitario ?? item.precio ?? 0);
                 const cantidad = Number(item.cantidad ?? 0);
                 const subtotal = Number(item.subtotal ?? (precio * cantidad));
