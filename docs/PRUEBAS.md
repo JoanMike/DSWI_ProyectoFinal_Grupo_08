@@ -30,6 +30,9 @@
 | P08 | Filtro y paginación | Texto, categoría y página 2 en la tabla | La tabla se actualiza sin recargar | 10 filas, filtro "fresa" con 2 filas, combo con 5 opciones y página 2 con 2 filas | Navegador | Jeanpierre |
 | P09 | Combo de categorías | GET `/api/categorias/combo` con token | 200 con las categorías activas | 200 con 4 categorías | API y navegador | José Miguel |
 | P10 | Categoría inexistente | POST `/api/productos` con `idCategoria` 999 | 409 con mensaje | 409, "La categoría no existe o está inactiva." | API | Jeanpierre |
+| P11 | Validación del formulario | Guardar "Nuevo producto" sin nombre | Mensaje de error y no guarda | "El nombre es obligatorio." y no se creó ningún producto | Navegador | Jeanpierre |
+| P12 | Alta, edición y baja en la vista | Crear "Chispas de chocolate", cambiar el precio a 3.50 y eliminarlo | La tabla se actualiza sin recargar y el stock no se edita | 4 filas en Toppings tras crear, "Producto actualizado." con el stock deshabilitado ("Se modifica desde Ingreso de stock") y 3 filas tras eliminar | Navegador | Jeanpierre |
+| P13 | Tabla de productos en móvil | Pantalla de 390 px de ancho | Botones Editar y Eliminar visibles sin desplazar la tabla | Columna Mínimo oculta, botones apilados y stock bajo resaltado en amarillo | Navegador | Jeanpierre |
 
 ## Clientes
 
@@ -130,6 +133,8 @@
 | K05 | Producto dado de baja | Producto con `Estado` 0 | No aparece en el catálogo | 0 resultados tras dar de baja el producto de prueba | API | Jeanpierre |
 | K06 | Categorías para cliente | GET `/api/catalogo/categorias` con token de Cliente | 200 con categorías activas | 200 con 4 categorías | API | Jeanpierre |
 | K07 | Stock de un producto | GET `/api/productos/1/stock` con token de Cliente | 200 con `stock` y `estado` | 200, stock y estado del producto | API | Jeanpierre |
+| K08 | Filtro por categoría en la vista | Categoría Toppings con un producto dado de baja | Solo tarjetas activas de esa categoría, sin recargar | 3 tarjetas, "Mostrando 1 a 3 de 3 productos" y sin el producto dado de baja | Navegador | Jeanpierre |
+| K09 | Catálogo y carrito en móvil | Agregar un producto desde la pantalla de 390 px | Una tarjeta por fila y el carrito suma el producto | Botón flotante de "Carrito (0)" a "Carrito (1)" | Navegador | Jeanpierre |
 
 ## Inventario
 
@@ -142,6 +147,9 @@
 | I05 | Alertas de stock bajo | GET `/api/inventario/alertas` | 200, solo productos con `Stock` menor o igual al mínimo | 200 con 3 alertas iniciales | API y navegador | Jeanpierre |
 | I06 | Alerta desaparece tras reponer | Ingreso que supera el mínimo | El producto sale de las alertas | Las alertas pasaron de 3 a 2 tras el ingreso | API y navegador | Jeanpierre |
 | I07 | Movimiento registrado | Consulta a `MovimientoInventario` después del ingreso | Fila nueva con producto, usuario, tipo y cantidad | Movimiento de Ingreso con producto 2, cantidad 10 y motivo de prueba; otro ingreso de 5 desde la interfaz | Base de datos y navegador | Jeanpierre |
+| I08 | Validación del ingreso en la vista | Cantidad 0 en el formulario | Mensaje de error y sin ingreso | "La cantidad debe ser un entero entre 1 y 100000." y el stock no cambió | Navegador | Jeanpierre |
+| I09 | Ingreso desde la vista | Gaseosa, cantidad 10 y motivo "Compra a proveedor" | Mensaje con el stock nuevo y la alerta desaparece | "Ingreso registrado. Stock nuevo: 27", Gaseosa salió de las alertas y el catálogo muestra 27 | Navegador | Jeanpierre |
+| I10 | Botón Reponer | Reponer en la alerta de Paleta de maracuyá | Producto seleccionado en el formulario y cursor en Cantidad | "Paleta de maracuyá (stock: 8)" seleccionada y cursor en Cantidad | Navegador | Jeanpierre |
 
 ## Reportes
 
@@ -157,6 +165,7 @@
 | R08 | Reporte de inventario bajo | `soloStockBajo=true` | Solo productos con `Stock <= StockMinimo` | 2 productos, ambos con insignia "Stock bajo" | API y navegador | José Miguel |
 | R09 | Reporte de ventas en la vista | Vendedor abre Reportes > Ventas con datos de prueba | Tabla, filtros, total vendido y paginación | 4 ventas, total S/ 21.00, combos de clientes y usuarios | Navegador | José Miguel |
 | R10 | Reporte de inventario en la vista | Admin abre Reportes > Inventario | Tabla, filtros y paginación | 10 productos de 12, filtro de stock bajo con 2 y limpieza con 10 | Navegador | José Miguel |
+| R11 | Revisión del reporte de inventario | Helados con "fresa", solo categoría, página 2 y Limpiar | Filtros combinados, paginación y limpieza correctos | 1 producto (Helado de fresa), 4 de Helados, página 2 con "11 a 12 de 12" y Siguiente deshabilitado, y Limpiar vuelve a 10 de 12 | Navegador | Jeanpierre |
 
 ## Cierre
 
