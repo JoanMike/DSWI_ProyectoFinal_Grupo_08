@@ -52,7 +52,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             return;
         }
 
-        document.getElementById('compIdVenta').textContent = `#${venta.idVenta ?? idVenta}`;
+        document.getElementById('compIdVenta').textContent = `${venta.idVenta ?? idVenta}`;
         document.getElementById('compEstado').textContent = venta.estado || 'Registrada';
         document.getElementById('compFecha').textContent = formatearFecha(venta.fechaEmision || venta.fecha || venta.fechaRegistro);
         document.getElementById('compCliente').textContent = venta.cliente || venta.clienteNombre || venta.nombreCliente || (venta.idCliente ? `Cliente #${venta.idCliente}` : '-');
