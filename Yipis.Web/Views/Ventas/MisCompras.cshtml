@@ -2,10 +2,10 @@
     ViewData["Title"] = "Mis compras";
 }
 
-<div class="container py-4">
+<div>
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
         <div>
-            <h2 class="mb-0">Mis compras</h2>
+            <h1 class="h3 fw-bold mb-0">Mis compras</h1>
             <p class="text-muted small mb-0">Historial de compras realizadas con tu cuenta</p>
         </div>
         <a href="/Catalogo/Index" class="btn btn-yipis">Seguir comprando</a>
@@ -15,8 +15,8 @@
 
     <div class="card border-0 shadow-sm">
         <div class="card-body">
-            <div class="table-responsive">
-                <table class="table align-middle mb-0">
+            <div class="table-wrapper" tabindex="0" role="region" aria-label="Historial de compras del cliente">
+                <table class="table table-hover align-middle mb-0">
                     <thead>
                         <tr>
                             <th>Comprobante</th>

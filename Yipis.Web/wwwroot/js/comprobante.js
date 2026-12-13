@@ -65,17 +65,17 @@ document.addEventListener('DOMContentLoaded', async () => {
             tbody.innerHTML = '<tr><td colspan="4" class="text-center text-muted py-4">No hay ítems en este comprobante.</td></tr>';
         } else {
             tbody.innerHTML = items.map((item) => {
-                const nombre = item.producto || item.productoNombre || item.nombreProducto || item.nombre || `Producto #${item.idProducto}`;
+                const nombre = window.UI.escapar(item.producto || item.productoNombre || item.nombreProducto || item.nombre || `Producto #${item.idProducto}`);
                 const precio = Number(item.precioUnitario ?? item.precio ?? 0);
                 const cantidad = Number(item.cantidad ?? 0);
                 const subtotal = Number(item.subtotal ?? (precio * cantidad));
 
                 return `
                     <tr>
-                        <td>${nombre}</td>
-                        <td class="text-end">${formatearMoneda(precio)}</td>
-                        <td class="text-center">${cantidad}</td>
-                        <td class="text-end fw-semibold">${formatearMoneda(subtotal)}</td>
+                        <td data-label="Producto" class="fw-semibold">${nombre}</td>
+                        <td data-label="Precio unit." class="text-end tabular-nums">${formatearMoneda(precio)}</td>
+                        <td data-label="Cantidad" class="text-center tabular-nums">${cantidad}</td>
+                        <td data-label="Subtotal" class="text-end fw-semibold tabular-nums">${formatearMoneda(subtotal)}</td>
                     </tr>`;
             }).join('');
         }

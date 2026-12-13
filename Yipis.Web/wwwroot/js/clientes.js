@@ -46,13 +46,22 @@ window.Clientes = (function () {
 
         items.forEach((cliente) => {
             const tr = document.createElement('tr');
-            tr.appendChild(celda(cliente.documento));
-            tr.appendChild(celda(cliente.nombres));
-            tr.appendChild(celda(cliente.telefono));
-            tr.appendChild(celda(cliente.correo));
+            const tdDoc = celda(cliente.documento, 'tabular-nums fw-semibold');
+            tdDoc.dataset.label = 'Documento';
+            tr.appendChild(tdDoc);
+            const tdNom = celda(cliente.nombres);
+            tdNom.dataset.label = 'Nombres';
+            tr.appendChild(tdNom);
+            const tdTel = celda(cliente.telefono || '—');
+            tdTel.dataset.label = 'Teléfono';
+            tr.appendChild(tdTel);
+            const tdCor = celda(cliente.correo || '—');
+            tdCor.dataset.label = 'Correo';
+            tr.appendChild(tdCor);
 
             const acciones = document.createElement('td');
             acciones.className = 'text-end clientes-acciones';
+            acciones.dataset.label = 'Acciones';
             acciones.appendChild(boton('Editar', 'btn-outline-primary me-1', 'editar', cliente.idCliente));
             acciones.appendChild(boton('Eliminar', 'btn-outline-danger', 'eliminar', cliente.idCliente));
             tr.appendChild(acciones);
@@ -107,8 +116,8 @@ window.Clientes = (function () {
 
         try {
             const resultado = await Api.get('/api/clientes?' + parametros.toString());
-            if (resultado.items.length === 0 && resultado.totalFilas === 0 && estado.pagina > 1) {
-                estado.pagina = 1;
+            if (resultado.items.length === 0 && estado.pagina > 1) {
+                estado.pagina = Math.max(1, resultado.totalPaginas || 1);
                 return cargar();
             }
             dibujarTabla(resultado.items);
@@ -206,15 +215,15 @@ window.Clientes = (function () {
             idCliente: id,
             documento: celdas[0].textContent,
             nombres: celdas[1].textContent,
-            telefono: celdas[2].textContent,
-            correo: celdas[3].textContent
+            telefono: celdas[2].textContent === '—' ? '' : celdas[2].textContent,
+            correo: celdas[3].textContent === '—' ? '' : celdas[3].textContent
         });
     }
 
     async function eliminar(id) {
         const fila = document.querySelector('button[data-accion="eliminar"][data-id="' + id + '"]').closest('tr');
         const nombre = fila ? fila.cells[1].textContent : '';
-        if (!UI.confirmar('¿Eliminar al cliente "' + nombre + '"?')) {
+        if (!(await UI.confirmar('¿Eliminar al cliente "' + nombre + '"?', { titulo: 'Eliminar cliente', textoConfirmar: 'Sí, eliminar' }))) {
             return;
         }
 

@@ -1,70 +1,95 @@
 @inject Microsoft.Extensions.Configuration.IConfiguration Configuration
 @{
     var controladorActual = ViewContext.RouteData.Values["controller"]?.ToString();
+    var accionActual = ViewContext.RouteData.Values["action"]?.ToString();
 }
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] | Yipis</title>
+    <title>@ViewData["Title"] | YIPIS Punto Helado</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     @await RenderSectionAsync("Styles", required: false)
 </head>
 <body data-api-base="@Configuration["ApiBaseUrl"]">
     <header>
-        <nav class="navbar navbar-expand-lg navbar-dark navbar-yipis">
+        <nav class="navbar navbar-expand-lg navbar-dark navbar-yipis" aria-label="Navegación principal">
             <div class="container">
                 <a class="navbar-brand fw-bold" asp-controller="Home" asp-action="Index">
-                    YIPIS <span class="fw-normal">Punto Helado</span>
+                    <span class="yipis-brand-mark" aria-hidden="true">Y</span>
+                    <span>YIPIS <span class="fw-normal opacity-75">Punto Helado</span></span>
                 </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
-                        aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+                        aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú de navegación">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse" id="menuPrincipal">
-                    <ul class="navbar-nav me-auto">
+                    <ul class="navbar-nav me-auto gap-1 mt-2 mt-lg-0">
                         <li class="nav-item">
-                            <a class="nav-link @(controladorActual == "Home" ? "active" : "")" asp-controller="Home" asp-action="Index">Inicio</a>
+                            <a class="nav-link @(controladorActual == "Home" ? "active" : "")"
+                               aria-current="@(controladorActual == "Home" ? "page" : null)"
+                               asp-controller="Home" asp-action="Index">Inicio</a>
                         </li>
                         <li class="nav-item" data-perfil="Cliente,Vendedor,Administrador">
-                            <a class="nav-link @(controladorActual == "Catalogo" ? "active" : "")" asp-controller="Catalogo" asp-action="Index">Catálogo</a>
+                            <a class="nav-link @(controladorActual == "Catalogo" ? "active" : "")"
+                               aria-current="@(controladorActual == "Catalogo" ? "page" : null)"
+                               asp-controller="Catalogo" asp-action="Index">Catálogo</a>
                         </li>
                         <li class="nav-item" data-perfil="Vendedor,Administrador">
-                            <a class="nav-link @(controladorActual == "Productos" ? "active" : "")" asp-controller="Productos" asp-action="Index">Productos</a>
+                            <a class="nav-link @(controladorActual == "Productos" ? "active" : "")"
+                               aria-current="@(controladorActual == "Productos" ? "page" : null)"
+                               asp-controller="Productos" asp-action="Index">Productos</a>
                         </li>
                         <li class="nav-item" data-perfil="Vendedor,Administrador">
-                            <a class="nav-link @(controladorActual == "Inventario" ? "active" : "")" asp-controller="Inventario" asp-action="Index">Inventario</a>
+                            <a class="nav-link @(controladorActual == "Inventario" ? "active" : "")"
+                               aria-current="@(controladorActual == "Inventario" ? "page" : null)"
+                               asp-controller="Inventario" asp-action="Index">Inventario</a>
                         </li>
                         <li class="nav-item" data-perfil="Vendedor,Administrador">
-                            <a class="nav-link @(controladorActual == "Clientes" ? "active" : "")" asp-controller="Clientes" asp-action="Index">Clientes</a>
+                            <a class="nav-link @(controladorActual == "Clientes" ? "active" : "")"
+                               aria-current="@(controladorActual == "Clientes" ? "page" : null)"
+                               asp-controller="Clientes" asp-action="Index">Clientes</a>
                         </li>
                         <li class="nav-item" data-perfil="Administrador">
-                            <a class="nav-link @(controladorActual == "Categorias" ? "active" : "")" asp-controller="Categorias" asp-action="Index">Categorías</a>
+                            <a class="nav-link @(controladorActual == "Categorias" ? "active" : "")"
+                               aria-current="@(controladorActual == "Categorias" ? "page" : null)"
+                               asp-controller="Categorias" asp-action="Index">Categorías</a>
                         </li>
                         <li class="nav-item" data-perfil="Administrador">
-                            <a class="nav-link @(controladorActual == "Usuarios" ? "active" : "")" asp-controller="Usuarios" asp-action="Index">Usuarios</a>
+                            <a class="nav-link @(controladorActual == "Usuarios" ? "active" : "")"
+                               aria-current="@(controladorActual == "Usuarios" ? "page" : null)"
+                               asp-controller="Usuarios" asp-action="Index">Usuarios</a>
                         </li>
                         <li class="nav-item dropdown" data-perfil="Vendedor,Administrador">
-                            <a class="nav-link dropdown-toggle @(controladorActual == "Reportes" ? "active" : "")" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Reportes</a>
+                            <a class="nav-link dropdown-toggle @(controladorActual == "Reportes" ? "active" : "")"
+                               href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Reportes</a>
                             <ul class="dropdown-menu">
                                 <li data-perfil="Vendedor,Administrador">
-                                    <a class="dropdown-item" asp-controller="Reportes" asp-action="Ventas">Reporte de ventas</a>
+                                    <a class="dropdown-item"
+                                       aria-current="@(controladorActual == "Reportes" && accionActual == "Ventas" ? "page" : null)"
+                                       asp-controller="Reportes" asp-action="Ventas">Reporte de ventas</a>
                                 </li>
                                 <li data-perfil="Administrador">
-                                    <a class="dropdown-item" asp-controller="Reportes" asp-action="Inventario">Reporte de inventario</a>
+                                    <a class="dropdown-item"
+                                       aria-current="@(controladorActual == "Reportes" && accionActual == "Inventario" ? "page" : null)"
+                                       asp-controller="Reportes" asp-action="Inventario">Reporte de inventario</a>
                                 </li>
                             </ul>
                         </li>
                         <li class="nav-item" data-perfil="Cliente">
-                            <a class="nav-link" href="/Ventas/MisCompras">Mis compras</a>
+                            <a class="nav-link @(controladorActual == "Ventas" ? "active" : "")"
+                               aria-current="@(controladorActual == "Ventas" ? "page" : null)"
+                               href="/Ventas/MisCompras">Mis compras</a>
                         </li>
                     </ul>
-                    <div class="d-flex align-items-center gap-2">
-                        <span class="navbar-text text-white opacity-75 small" data-nombre></span>
-                        <span class="badge rounded-pill text-bg-light" data-perfil-texto></span>
-                        <button type="button" class="btn btn-sm btn-outline-light" id="btnSalir">Salir</button>
+                    <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
+                        <div class="yipis-user-pill">
+                            <span class="text-white small fw-semibold" data-nombre></span>
+                            <span class="badge rounded-pill text-bg-light text-dark" data-perfil-texto></span>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-outline-light rounded-pill px-3" id="btnSalir">Salir</button>
                     </div>
                 </div>
             </div>
@@ -75,19 +100,19 @@
         @RenderBody()
     </main>
 
-    <footer class="border-top py-3 mt-5">
+    <footer class="border-top py-3 mt-5 d-print-none">
         <div class="container d-flex flex-column flex-sm-row justify-content-between gap-2 small text-muted">
-            <span>YIPIS Punto Helado</span>
+            <span><strong>YIPIS Punto Helado</strong> — Sistema Web de Ventas e Inventario</span>
             <span>Grupo 08 | Desarrollo de Servicios Web I | @DateTime.Now.Year</span>
         </div>
     </footer>
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/auth.js"></script>
-    <script src="~/js/api.js"></script>
-    <script src="~/js/ui.js"></script>
-    <script src="~/js/layout.js"></script>
+    <script src="~/js/auth.js" asp-append-version="true"></script>
+    <script src="~/js/api.js" asp-append-version="true"></script>
+    <script src="~/js/ui.js" asp-append-version="true"></script>
+    <script src="~/js/layout.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

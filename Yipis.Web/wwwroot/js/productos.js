@@ -50,14 +50,49 @@ window.Productos = (function () {
                 tr.className = 'producto-stock-bajo';
             }
 
-            tr.appendChild(celda(producto.nombre));
-            tr.appendChild(celda(producto.categoria));
-            tr.appendChild(celda(UI.moneda(producto.precio), 'text-end'));
-            tr.appendChild(celda(producto.stock, 'text-end'));
-            tr.appendChild(celda(producto.stockMinimo, 'text-end'));
+            const tdNombre = document.createElement('td');
+            tdNombre.dataset.label = 'Producto';
+            const wrap = document.createElement('div');
+            wrap.className = 'd-flex align-items-center gap-2';
+            const thumb = document.createElement('img');
+            thumb.src = UI.resolverImagenProducto(producto.nombre, producto.categoria);
+            thumb.alt = '';
+            thumb.width = 40;
+            thumb.height = 30;
+            thumb.loading = 'lazy';
+            thumb.decoding = 'async';
+            thumb.className = 'yipis-table-thumb';
+            const nombreSpan = document.createElement('span');
+            nombreSpan.className = 'fw-semibold';
+            nombreSpan.textContent = producto.nombre;
+            wrap.append(thumb, nombreSpan);
+            tdNombre.appendChild(wrap);
+            tr.appendChild(tdNombre);
+
+            const tdCat = celda(producto.categoria);
+            tdCat.dataset.label = 'Categoría';
+            tr.appendChild(tdCat);
+
+            const tdPrecio = celda(UI.moneda(producto.precio), 'text-end tabular-nums fw-semibold');
+            tdPrecio.dataset.label = 'Precio';
+            tr.appendChild(tdPrecio);
+
+            const tdStock = document.createElement('td');
+            tdStock.className = 'text-end tabular-nums';
+            tdStock.dataset.label = 'Stock';
+            const badgeStock = document.createElement('span');
+            badgeStock.className = 'badge ' + (producto.stock <= producto.stockMinimo ? 'text-bg-warning text-dark' : 'text-bg-success-subtle text-success border border-success-subtle');
+            badgeStock.textContent = producto.stock;
+            tdStock.appendChild(badgeStock);
+            tr.appendChild(tdStock);
+
+            const tdMin = celda(producto.stockMinimo, 'text-end tabular-nums text-muted');
+            tdMin.dataset.label = 'Mínimo';
+            tr.appendChild(tdMin);
 
             const acciones = document.createElement('td');
             acciones.className = 'text-end producto-acciones';
+            acciones.dataset.label = 'Acciones';
             acciones.appendChild(boton('Editar', 'btn-outline-primary me-1', 'editar', producto.idProducto));
             acciones.appendChild(boton('Eliminar', 'btn-outline-danger', 'eliminar', producto.idProducto));
             tr.appendChild(acciones);
@@ -115,8 +150,8 @@ window.Productos = (function () {
 
         try {
             const resultado = await Api.get('/api/productos?' + parametros.toString());
-            if (resultado.items.length === 0 && resultado.totalFilas === 0 && estado.pagina > 1) {
-                estado.pagina = 1;
+            if (resultado.items.length === 0 && estado.pagina > 1) {
+                estado.pagina = Math.max(1, resultado.totalPaginas || 1);
                 return cargar();
             }
             dibujarTabla(resultado.items);
@@ -243,8 +278,8 @@ window.Productos = (function () {
 
     async function eliminar(id) {
         const fila = document.querySelector('button[data-accion="eliminar"][data-id="' + id + '"]').closest('tr');
-        const nombre = fila.firstElementChild.textContent;
-        if (!UI.confirmar('¿Dar de baja el producto "' + nombre + '"?')) {
+        const nombre = fila.firstElementChild.textContent.trim();
+        if (!(await UI.confirmar('¿Dar de baja el producto "' + nombre + '"?', { titulo: 'Dar de baja producto', textoConfirmar: 'Sí, dar de baja' }))) {
             return;
         }
 

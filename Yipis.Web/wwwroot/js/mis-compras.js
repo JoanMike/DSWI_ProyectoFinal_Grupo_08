@@ -3,6 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!sesion) return;
 
     let paginaActual = 1;
+    let totalPaginasGlobal = 1;
     const tamanoPagina = 10;
 
     const tbody = document.getElementById('misComprasBody');
@@ -19,7 +20,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     btnSiguiente?.addEventListener('click', () => {
-        cargarCompras(paginaActual + 1);
+        if (paginaActual < totalPaginasGlobal) {
+            cargarCompras(paginaActual + 1);
+        }
     });
 
     cargarCompras(1);
@@ -35,6 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
             paginaActual = Number(resp?.pagina ?? pagina);
             const tamano = Number(resp?.tamano ?? tamanoPagina);
             const totalPaginas = Math.max(1, Math.ceil(totalFilas / tamano));
+            totalPaginasGlobal = totalPaginas;
 
             renderizarTabla(items);
             actualizarPaginacion(paginaActual, totalPaginas, totalFilas, items.length);
@@ -52,18 +56,18 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         tbody.innerHTML = items.map((venta) => {
-            const idVenta = venta.idVenta;
-            const fecha = formatearFecha(venta.fechaEmision || venta.fecha || venta.fechaRegistro);
-            const estado = venta.estado || 'Registrada';
+            const idVenta = Number(venta.idVenta || 0);
+            const fecha = window.UI.escapar(formatearFecha(venta.fechaEmision || venta.fecha || venta.fechaRegistro));
+            const estado = window.UI.escapar(venta.estado || 'Registrada');
             const total = formatearMoneda(venta.total);
 
             return `
                 <tr>
-                    <td class="fw-semibold">#${idVenta}</td>
-                    <td>${fecha}</td>
-                    <td><span class="badge bg-success-subtle text-success border">${estado}</span></td>
-                    <td class="text-end fw-semibold">${total}</td>
-                    <td class="text-end">
+                    <td data-label="Comprobante" class="fw-semibold tabular-nums">#${idVenta}</td>
+                    <td data-label="Fecha">${fecha}</td>
+                    <td data-label="Estado"><span class="badge bg-success-subtle text-success border">${estado}</span></td>
+                    <td data-label="Total" class="text-end fw-semibold tabular-nums">${total}</td>
+                    <td data-label="Acciones" class="text-end">
                         <a href="/Ventas/Comprobante?id=${idVenta}" class="btn btn-sm btn-outline-primary">Ver comprobante</a>
                     </td>
                 </tr>`;

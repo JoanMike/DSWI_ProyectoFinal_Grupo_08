@@ -25,6 +25,7 @@ window.Auth = (function () {
     function limpiar() {
         localStorage.removeItem(claveToken);
         localStorage.removeItem(claveUsuario);
+        localStorage.removeItem('yipis_carrito_v1');
     }
 
     function salir() {
@@ -49,9 +50,8 @@ window.Auth = (function () {
         const actual = usuario();
         document.querySelectorAll('[data-perfil]').forEach((elemento) => {
             const permitidos = elemento.getAttribute('data-perfil').split(',').map((perfil) => perfil.trim());
-            if (!actual || !permitidos.includes(actual.perfil)) {
-                elemento.classList.add('d-none');
-            }
+            const permitido = Boolean(actual && permitidos.includes(actual.perfil));
+            elemento.classList.toggle('d-none', !permitido);
         });
         document.querySelectorAll('[data-nombre]').forEach((elemento) => {
             elemento.textContent = actual ? actual.nombre : '';

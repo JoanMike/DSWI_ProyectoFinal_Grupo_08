@@ -46,9 +46,12 @@ window.Categorias = (function () {
 
         items.forEach((categoria) => {
             const tr = document.createElement('tr');
-            tr.appendChild(celda(categoria.nombre));
+            const tdNombre = celda(categoria.nombre, 'fw-semibold');
+            tdNombre.dataset.label = 'Nombre';
+            tr.appendChild(tdNombre);
 
             const estadoCelda = document.createElement('td');
+            estadoCelda.dataset.label = 'Estado';
             const insignia = document.createElement('span');
             insignia.className = 'badge ' + (categoria.estado ? 'text-bg-success' : 'text-bg-secondary');
             insignia.textContent = categoria.estado ? 'Activa' : 'Inactiva';
@@ -57,6 +60,7 @@ window.Categorias = (function () {
 
             const acciones = document.createElement('td');
             acciones.className = 'text-end categorias-acciones';
+            acciones.dataset.label = 'Acciones';
             acciones.appendChild(boton('Editar', 'btn-outline-primary me-1', 'editar', categoria.idCategoria));
             acciones.appendChild(boton('Eliminar', 'btn-outline-danger', 'eliminar', categoria.idCategoria));
             tr.appendChild(acciones);
@@ -111,8 +115,8 @@ window.Categorias = (function () {
 
         try {
             const resultado = await Api.get('/api/categorias?' + parametros.toString());
-            if (resultado.items.length === 0 && resultado.totalFilas === 0 && estado.pagina > 1) {
-                estado.pagina = 1;
+            if (resultado.items.length === 0 && estado.pagina > 1) {
+                estado.pagina = Math.max(1, resultado.totalPaginas || 1);
                 return cargar();
             }
             dibujarTabla(resultado.items);
@@ -201,7 +205,7 @@ window.Categorias = (function () {
     async function eliminar(id) {
         const fila = document.querySelector('button[data-accion="eliminar"][data-id="' + id + '"]').closest('tr');
         const nombre = fila ? fila.cells[0].textContent : '';
-        if (!UI.confirmar('¿Dar de baja la categoría "' + nombre + '"?')) {
+        if (!(await UI.confirmar('¿Dar de baja la categoría "' + nombre + '"?', { titulo: 'Dar de baja categoría', textoConfirmar: 'Sí, dar de baja' }))) {
             return;
         }
 

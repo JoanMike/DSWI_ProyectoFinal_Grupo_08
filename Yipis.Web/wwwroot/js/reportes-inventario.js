@@ -93,15 +93,25 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        tbody.innerHTML = items.map((producto) => `
-            <tr>
-                <td class="fw-semibold">${escapar(producto.nombre)}</td>
-                <td>${escapar(producto.categoria)}</td>
-                <td class="text-end">${window.UI.moneda(producto.precio)}</td>
-                <td class="text-end">${Number(producto.stock || 0)}</td>
-                <td class="text-end">${Number(producto.stockMinimo || 0)}</td>
-                <td><span class="badge ${producto.bajoStock ? 'text-bg-warning' : 'text-bg-success'}">${producto.bajoStock ? 'Stock bajo' : 'Normal'}</span></td>
-            </tr>`).join('');
+        tbody.innerHTML = items.map((producto) => {
+            const imgSrc = window.UI?.resolverImagenProducto
+                ? window.UI.resolverImagenProducto(producto.nombre, producto.categoria)
+                : '';
+            return `
+            <tr class="${producto.bajoStock ? 'table-warning-soft' : ''}">
+                <td data-label="Producto">
+                    <div class="d-flex align-items-center gap-2">
+                        ${imgSrc ? `<img src="${escapar(imgSrc)}" alt="" width="36" height="27" class="yipis-table-thumb" loading="lazy" decoding="async" />` : ''}
+                        <span class="fw-semibold">${escapar(producto.nombre)}</span>
+                    </div>
+                </td>
+                <td data-label="Categoría">${escapar(producto.categoria)}</td>
+                <td data-label="Precio" class="text-end tabular-nums">${window.UI.moneda(producto.precio)}</td>
+                <td data-label="Stock" class="text-end tabular-nums fw-semibold">${Number(producto.stock || 0)}</td>
+                <td data-label="Mínimo" class="text-end tabular-nums text-muted">${Number(producto.stockMinimo || 0)}</td>
+                <td data-label="Estado"><span class="badge ${producto.bajoStock ? 'text-bg-warning text-dark' : 'text-bg-success'}">${producto.bajoStock ? 'Stock bajo' : 'Normal'}</span></td>
+            </tr>`;
+        }).join('');
     }
 
     function actualizarResumen(respuesta) {

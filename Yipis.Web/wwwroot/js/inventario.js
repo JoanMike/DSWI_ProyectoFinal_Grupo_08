@@ -72,21 +72,45 @@ window.Inventario = (function () {
 
         alertas.forEach((alerta) => {
             const tr = document.createElement('tr');
-            tr.appendChild(celda(alerta.nombre));
-            tr.appendChild(celda(alerta.categoria));
+            const tdProd = document.createElement('td');
+            tdProd.dataset.label = 'Producto';
+            const wrap = document.createElement('div');
+            wrap.className = 'd-flex align-items-center gap-2';
+            const thumb = document.createElement('img');
+            thumb.src = UI.resolverImagenProducto(alerta.nombre, alerta.categoria);
+            thumb.alt = '';
+            thumb.width = 36;
+            thumb.height = 27;
+            thumb.loading = 'lazy';
+            thumb.decoding = 'async';
+            thumb.className = 'yipis-table-thumb';
+            const nombreSpan = document.createElement('span');
+            nombreSpan.className = 'fw-semibold';
+            nombreSpan.textContent = alerta.nombre;
+            wrap.append(thumb, nombreSpan);
+            tdProd.appendChild(wrap);
+            tr.appendChild(tdProd);
+
+            const tdCat = celda(alerta.categoria);
+            tdCat.dataset.label = 'Categoría';
+            tr.appendChild(tdCat);
 
             const stock = document.createElement('td');
-            stock.className = 'text-end';
+            stock.className = 'text-end tabular-nums';
+            stock.dataset.label = 'Stock';
             const insignia = document.createElement('span');
-            insignia.className = 'badge ' + (alerta.stock === 0 ? 'text-bg-danger' : 'text-bg-warning');
+            insignia.className = 'badge ' + (alerta.stock === 0 ? 'text-bg-danger' : 'text-bg-warning text-dark');
             insignia.textContent = alerta.stock;
             stock.appendChild(insignia);
             tr.appendChild(stock);
 
-            tr.appendChild(celda(alerta.stockMinimo, 'text-end'));
+            const tdMin = celda(alerta.stockMinimo, 'text-end tabular-nums');
+            tdMin.dataset.label = 'Mínimo';
+            tr.appendChild(tdMin);
 
             const accion = document.createElement('td');
             accion.className = 'text-end inventario-acciones';
+            accion.dataset.label = 'Acción';
             const boton = document.createElement('button');
             boton.type = 'button';
             boton.className = 'btn btn-sm btn-outline-primary';

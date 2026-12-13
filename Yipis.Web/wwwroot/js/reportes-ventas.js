@@ -114,15 +114,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
         tbody.innerHTML = items.map((venta) => `
             <tr>
-                <td class="fw-semibold">#${venta.idVenta}</td>
-                <td>${formatearFecha(venta.fecha)}</td>
-                <td>${escapar(venta.cliente)}</td>
-                <td>${escapar(venta.documento)}</td>
-                <td>${escapar(venta.registradoPor)}</td>
-                <td class="text-center">${Number(venta.items || 0)}</td>
-                <td><span class="badge ${venta.estado === 'Anulada' ? 'text-bg-danger' : 'text-bg-success'}">${escapar(venta.estado)}</span></td>
-                <td class="text-end fw-semibold">${window.UI.moneda(venta.total)}</td>
-                <td class="text-end"><a class="btn btn-sm btn-outline-primary" href="/Ventas/Comprobante?id=${venta.idVenta}">Ver</a></td>
+                <td data-label="Comprobante" class="fw-semibold tabular-nums">#${venta.idVenta}</td>
+                <td data-label="Fecha">${formatearFecha(venta.fecha)}</td>
+                <td data-label="Cliente">${escapar(venta.cliente)}</td>
+                <td data-label="Documento" class="tabular-nums">${escapar(venta.documento)}</td>
+                <td data-label="Registrado por">${escapar(venta.registradoPor)}</td>
+                <td data-label="Ítems" class="text-center tabular-nums">${Number(venta.items || 0)}</td>
+                <td data-label="Estado"><span class="badge ${venta.estado === 'Anulada' ? 'text-bg-danger' : 'text-bg-success'}">${escapar(venta.estado)}</span></td>
+                <td data-label="Total" class="text-end fw-semibold tabular-nums">${window.UI.moneda(venta.total)}</td>
+                <td data-label="Acción" class="text-end"><a class="btn btn-sm btn-outline-primary" href="/Ventas/Comprobante?id=${venta.idVenta}">Ver</a></td>
             </tr>`).join('');
     }
 

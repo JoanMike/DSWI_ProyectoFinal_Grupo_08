@@ -48,11 +48,22 @@ window.Usuarios = (function () {
 
         items.forEach((usuario) => {
             const tr = document.createElement('tr');
-            tr.appendChild(celda(usuario.nombre));
-            tr.appendChild(celda(usuario.correo));
-            tr.appendChild(celda(usuario.perfil));
+            const tdNom = celda(usuario.nombre, 'fw-semibold');
+            tdNom.dataset.label = 'Nombre';
+            tr.appendChild(tdNom);
+            const tdCor = celda(usuario.correo);
+            tdCor.dataset.label = 'Correo';
+            tr.appendChild(tdCor);
+            const tdPerf = document.createElement('td');
+            tdPerf.dataset.label = 'Perfil';
+            const badgePerf = document.createElement('span');
+            badgePerf.className = 'badge text-bg-light border';
+            badgePerf.textContent = usuario.perfil;
+            tdPerf.appendChild(badgePerf);
+            tr.appendChild(tdPerf);
 
             const estadoCelda = document.createElement('td');
+            estadoCelda.dataset.label = 'Estado';
             const insignia = document.createElement('span');
             insignia.className = 'badge ' + (usuario.estado ? 'text-bg-success' : 'text-bg-secondary');
             insignia.textContent = usuario.estado ? 'Activo' : 'Inactivo';
@@ -61,6 +72,7 @@ window.Usuarios = (function () {
 
             const acciones = document.createElement('td');
             acciones.className = 'text-end usuarios-acciones';
+            acciones.dataset.label = 'Acciones';
             acciones.appendChild(boton('Editar', 'btn-outline-primary me-1', 'editar', usuario.idUsuario));
             if (!usuarioActual || usuario.idUsuario !== usuarioActual.idUsuario) {
                 acciones.appendChild(boton('Eliminar', 'btn-outline-danger', 'eliminar', usuario.idUsuario));
@@ -117,8 +129,8 @@ window.Usuarios = (function () {
 
         try {
             const resultado = await Api.get('/api/usuarios?' + parametros.toString());
-            if (resultado.items.length === 0 && resultado.totalFilas === 0 && estado.pagina > 1) {
-                estado.pagina = 1;
+            if (resultado.items.length === 0 && estado.pagina > 1) {
+                estado.pagina = Math.max(1, resultado.totalPaginas || 1);
                 return cargar();
             }
             dibujarTabla(resultado.items);
@@ -264,7 +276,7 @@ window.Usuarios = (function () {
 
         const fila = document.querySelector('button[data-accion="eliminar"][data-id="' + id + '"]').closest('tr');
         const nombre = fila ? fila.cells[0].textContent : '';
-        if (!UI.confirmar('¿Dar de baja al usuario "' + nombre + '"?')) {
+        if (!(await UI.confirmar('¿Dar de baja al usuario "' + nombre + '"?', { titulo: 'Dar de baja usuario', textoConfirmar: 'Sí, dar de baja' }))) {
             return;
         }
 

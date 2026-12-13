@@ -1,28 +1,128 @@
-.catalogo-cabecera {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 7rem;
-    font-size: 2.75rem;
-    font-weight: 800;
-    color: #fff;
-    background: linear-gradient(135deg, var(--yipis-azul-claro), var(--yipis-rosa));
-    border-top-left-radius: .75rem;
-    border-top-right-radius: .75rem;
+.catalogo-card {
+    border-radius: 1rem;
+    overflow: hidden;
+    transition: transform 180ms ease, box-shadow 180ms ease;
+    background-color: #ffffff;
 }
 
-.catalogo-agotado .catalogo-cabecera {
-    background: #adb5bd;
+.catalogo-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px rgba(24, 47, 87, 0.12) !important;
+}
+
+.catalogo-media {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background-color: var(--yipis-crema);
+}
+
+.catalogo-img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 280ms ease;
+}
+
+.catalogo-card:hover .catalogo-img {
+    transform: scale(1.04);
+}
+
+.catalogo-agotado .catalogo-img {
+    filter: grayscale(0.85) opacity(0.65);
+}
+
+.catalogo-badge-cat {
+    position: absolute;
+    inset-block-start: 0.65rem;
+    inset-inline-start: 0.65rem;
+    background: rgba(24, 47, 87, 0.86);
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    backdrop-filter: blur(4px);
+}
+
+.catalogo-badge-carrito {
+    position: absolute;
+    inset-block-end: 0.65rem;
+    inset-inline-start: 0.65rem;
+    background: var(--yipis-rosa);
+    color: #ffffff;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 0.22rem 0.6rem;
+    border-radius: 999px;
+    box-shadow: 0 2px 8px rgba(227, 75, 103, 0.35);
+}
+
+.catalogo-badge-stock {
+    position: absolute;
+    inset-block-start: 0.65rem;
+    inset-inline-end: 0.65rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.24rem 0.58rem;
+    border-radius: 999px;
+}
+
+.catalogo-badge-stock.is-low {
+    background: #ffd166;
+    color: #172033;
+}
+
+.catalogo-badge-stock.is-empty {
+    background: #495057;
+    color: #ffffff;
+}
+
+.catalogo-titulo {
+    color: var(--yipis-texto);
+    line-height: 1.3;
 }
 
 .catalogo-precio {
     font-size: 1.25rem;
-    font-weight: 700;
+    font-weight: 800;
     color: var(--yipis-azul);
 }
 
 .catalogo-vacio {
     padding: 3rem 1rem;
     text-align: center;
-    color: #6c757d;
+    color: var(--yipis-muted);
+    background-color: #ffffff;
+    border-radius: 1rem;
+}
+
+/* Quick category filter pills */
+.yipis-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.yipis-chip {
+    border: 1px solid #d5dfec;
+    background-color: #ffffff;
+    color: var(--yipis-azul);
+    border-radius: 999px;
+    padding: 0.35rem 0.9rem;
+    font-weight: 600;
+    transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.yipis-chip:hover {
+    background-color: #eef3fb;
+    border-color: var(--yipis-azul-claro);
+}
+
+.yipis-chip.is-active {
+    background-color: var(--yipis-azul);
+    border-color: var(--yipis-azul);
+    color: #ffffff;
 }
