@@ -51,7 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 window.Api.get('/api/clientes/combo'),
                 window.Api.get('/api/usuarios/combo')
             ]);
-            llenarSelect('reporteVentasCliente', clientes, (cliente) => `${cliente.nombre} (${cliente.documento || 'S/D'})`);
+            llenarSelect('reporteVentasCliente', clientes, (cliente) => `${cliente.nombres || cliente.nombre || 'Cliente'} (${cliente.documento || 'S/D'})`);
             llenarSelect('reporteVentasUsuario', usuarios, (usuario) => usuario.nombre);
         } catch (error) {
             window.UI.toast(error?.message || 'No se pudieron cargar los filtros.', 'danger');

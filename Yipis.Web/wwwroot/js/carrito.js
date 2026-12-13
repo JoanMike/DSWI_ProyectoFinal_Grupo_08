@@ -180,7 +180,7 @@ window.Carrito = (() => {
                     (lista || []).forEach(c => {
                         const opt = document.createElement('option');
                         opt.value = c.idCliente;
-                        opt.textContent = `${c.nombre} (${c.documento || 'S/D'})`;
+                        opt.textContent = `${c.nombres || c.nombre || 'Cliente'} (${c.documento || 'S/D'})`;
                         select.appendChild(opt);
                     });
                 } catch {
